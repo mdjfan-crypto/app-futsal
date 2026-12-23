@@ -1,0 +1,16 @@
+{
+  "oficial": {
+    "version": "3.4.6",
+    "build": "3.4.6-oficial-20261223",
+    "canal": "OFICIAL",
+    "cache": "futsal-app-dinamico-v3.4.6",
+    "nodo": "alcorcon26"
+  },
+  "test": {
+    "version": "3.4.6",
+    "build": "3.4.6-test-20261223",
+    "canal": "TEST",
+    "cache": "futsal-app-dinamico-v3.4.6-test",
+    "nodo": "alcorcon26_test"
+  }
+}
