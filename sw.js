@@ -1,9 +1,8 @@
-const CACHE_NAME = 'futsal-app-dinamico-v3.4.6';
+const CACHE_NAME = 'futsal-app-dinamico-v3.46';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './version.json',
   './logo.png'
 ];
 
@@ -19,18 +18,12 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME && !key.includes('-test'))
+          .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )
   );
   self.clients.claim();
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -39,19 +32,19 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
+  // No interceptar Firebase Realtime Database, APIs externas ni CDNs
   if (
     url.origin !== self.location.origin ||
     url.hostname.includes('firebaseio.com') ||
-    url.hostname.includes('firebasedatabase.app') ||
     url.hostname.includes('googleapis.com')
   ) {
     return;
   }
 
-  // version.json y HTML: siempre red primero para detectar cambios de versión solos
-  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('version.json')) {
+  // HTML y navegación: red primero para recoger v. 3.46 OFICIAL al instante
+  if (request.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(request, { cache: 'no-store' })
+      fetch(request)
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
@@ -62,6 +55,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Resto de archivos propios: caché primero con respaldo de red
   event.respondWith(
     caches.match(request).then(
       (cached) =>
