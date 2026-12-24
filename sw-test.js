@@ -1,4 +1,4 @@
-const CACHE_NAME = 'futsal-test-v347';
+const CACHE_NAME = 'futsal-test-v348';
 const ASSETS_TEST = [
   './test.html',
   './manifest-test.json',
