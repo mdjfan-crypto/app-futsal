@@ -1,0 +1,21 @@
+{
+  "name": "Futsal TEST (3.46)",
+  "short_name": "Futsal TEST",
+  "start_url": "./test.html?equipo=alcorcon26_test",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07153b",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
