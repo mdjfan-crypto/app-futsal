@@ -35,21 +35,24 @@
     
     body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
     
-    header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--dark)); color: #fff; padding: 20px 16px; text-align: center; border-bottom: 4px solid var(--primary); min-height: 80px;}
+    header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--dark)); color: #fff; padding: 12px 16px 18px; text-align: center; border-bottom: 4px solid var(--primary); }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .header-top-right { display: flex; align-items: center; gap: 6px; }
     .header-logo { max-height: 70px; margin-bottom: 8px; object-fit: contain; }
-    .logo-edit-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; margin-top: 25px; } 
+    .logo-edit-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; margin-top: 12px; } 
     .btn-logo { background: rgba(255,255,255,0.15); border: 1px dashed rgba(255,255,255,0.4); color: white; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: bold; }
-    header h1 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+    header h1 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; word-break: break-word; }
     header p { font-size: 0.85rem; opacity: 0.9; }
     
-    .header-edit input { width: 100%; text-align: center; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.5); color: white; border-radius: 6px; padding: 4px; margin-bottom: 4px; }
-    .header-edit input.title-input { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .header-edit input { width: 100%; text-align: center; background: rgba(255,255,255,0.12); border: 1px dashed rgba(255,255,255,0.55); color: white; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
+    .header-edit input.title-input { font-size: 1.15rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .btn-save-header { background: var(--primary); color: var(--dark); border: none; border-radius: 6px; padding: 6px 14px; font-weight: 800; font-size: 0.82rem; cursor: pointer; margin-top: 2px; }
     
-    #btnLock { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.2); border: none; font-size: 1.2rem; cursor: pointer; padding: 6px; border-radius: 8px; }
-    .version-badge { position: absolute; top: 20px; right: 55px; background: rgba(0,0,0,0.35); color: #5eead4; padding: 4px 6px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px; cursor: pointer; border: 1px solid rgba(94, 234, 212, 0.45); transition: all 0.2s; }
+    #btnLock { background: rgba(255,255,255,0.2); border: none; font-size: 1.1rem; cursor: pointer; padding: 4px 8px; border-radius: 8px; flex-shrink: 0; }
+    .version-badge { background: rgba(0,0,0,0.35); color: #5eead4; padding: 4px 7px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px; cursor: pointer; border: 1px solid rgba(94, 234, 212, 0.45); transition: all 0.2s; flex-shrink: 0; }
     .version-badge:active { transform: scale(0.95); background: rgba(0,0,0,0.55); }
     
-    #onlineBadge { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.55); color: #5eead4; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; border: 1px solid #5eead4; z-index: 10; white-space: nowrap; max-width: 85%; overflow: hidden; text-overflow: ellipsis; }
+    #onlineBadge { background: rgba(0,0,0,0.45); color: #5eead4; padding: 4px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; border: 1px solid #5eead4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55vw; flex-shrink: 1; }
     
     .install-banner { background: #0d9488; color: white; text-align: center; padding: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; animation: slideDown 0.5s ease; border-bottom: 2px solid #0f766e; }
     .ios-banner { background: #3b82f6; border-bottom: 2px solid #2563eb; cursor: default; font-weight: 600; line-height: 1.4; font-size: 0.85rem; }
@@ -77,17 +80,13 @@
     .badge-local { background: #fef3c7; color: #92400e; }
     .badge-visitante { background: #ccfbf1; color: #115e59; }
     
-    .jornada-edit { width: 80px; padding: 2px 4px; font-size: 0.8rem; font-weight: bold; border: 1px solid #d1d5db; border-radius: 4px; }
-    
     .vs-container { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; font-weight: 700; font-size: 0.95rem; }
     .team { flex: 1; }
     .team.home { text-align: left; }
     .team.away { text-align: right; }
-    .team-input { width: 100%; font-weight: bold; font-size: 0.9rem; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center; }
     
     .score-display { display: flex; gap: 8px; font-size: 1.2rem; background: #f3f4f6; padding: 4px 12px; border-radius: 6px; }
     .score-inputs { display: flex; align-items: center; gap: 4px; }
-    .score-inputs input { width: 36px; height: 34px; text-align: center; font-weight: bold; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 6px; }
     .btn-goal { background: var(--primary); color: var(--dark); border: none; font-weight: 900; font-size: 1rem; border-radius: 6px; padding: 0 8px; height: 34px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
     .btn-goal:active { transform: scale(0.95); }
     .btn-goal-sub { background: #e5e7eb; color: #374151; border: none; font-weight: bold; font-size: 0.9rem; border-radius: 6px; padding: 0 6px; height: 34px; cursor: pointer; }
@@ -102,19 +101,6 @@
     .fouls-alert { color: #dc2626; font-weight: 900; font-size: 0.7rem; text-transform: uppercase; }
     .btn-foul { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 2px 7px; font-weight: 800; cursor: pointer; }
     
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: 0.85rem; }
-    .info-full { grid-column: span 2; }
-    .info-item { background: #f9fafb; padding: 8px; border-radius: 6px; border: 1px solid #f3f4f6; }
-    .info-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 2px; }
-    
-    label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-    input[type="text"], input[type="time"], input[type="date"] { width: 100%; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; margin-top: 2px; }
-    
-    .foto-container { margin-top: 12px; width: 100%; text-align: center; background:#f9fafb; border:1px dashed #d1d5db; padding:6px; border-radius:8px;}
-    .foto-img { width: 100%; border-radius: 6px; object-fit: cover; max-height: 250px; display: block; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: transform 0.2s; }
-    .foto-img:active { transform: scale(0.98); }
-    .foto-uploader { display: flex; gap: 8px; }
-    .btn-upload { flex: 1; text-align: center; background: #f3f4f6; border: 1px dashed #9ca3af; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: #4b5563; cursor: pointer; }
     .btn-delete-item { background: #fee2e2; color: #991b1b; border: none; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
     
     #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; overflow: auto; text-align: center; }
@@ -132,7 +118,6 @@
     .botones-accion { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;}
     .btn-action { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; color: white; border: none; border-radius: 8px; padding: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; min-width:100px; }
     .btn-wa { background-color: #25d366; }
-    .btn-tg { background-color: #0ea5e9; }
     .btn-img { background-color: #3b82f6; }
     
     .btn-add-match { width: 100%; background: #0d9488; color: white; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -141,30 +126,9 @@
     #status { text-align: center; font-size: 0.85rem; margin-top: 15px; color: var(--text-muted); padding: 0 12px; }
     .btn-retry { margin-left: 8px; background: #0f766e; color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
 
-    @keyframes blink { 50% { opacity: 0.3; } }
-    .blink { animation: blink 1.2s infinite; }
-    .live-badge { background-color: #fee2e2; color: #dc2626; padding: 6px; border-radius: 8px; text-align: center; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; border: 1px solid #fecaca; }
-    .live-badge.paused { background-color: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
-    .live-badge.final { background-color: #d1fae5; color: #047857; border-color: #a7f3d0; }
-    .live-badge.descanso { background-color: #fef3c7; color: #b45309; border-color: #fde68a; }
-    
-    .next-match-banner { background:#0d9488; color:white; font-size:0.75rem; font-weight:bold; text-align:center; padding:5px; border-radius:8px 8px 0 0; margin:-16px -16px 12px -16px; text-transform:uppercase; letter-spacing:1px; }
-
-    .timer-admin-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .timer-admin-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
-    .timer-admin-box select { padding: 4px; border-radius: 4px; border: 1px solid #d1d5db; font-size: 0.8rem; font-weight: 600; background:#f0fdf4; color:#166534; cursor:pointer; }
-    .timer-admin-box button { padding: 4px 10px; cursor: pointer; border-radius: 4px; border: 1px solid #d1d5db; font-weight: bold; }
-    .timer-admin-box input[type="number"] { width: 45px; padding: 4px; border-radius: 4px; border: 1px solid #d1d5db; text-align: center; font-weight: bold; }
-    .timer-admin-box input[type="time"] { width: 70px; padding: 4px; border-radius: 4px; border: 1px solid #d1d5db; font-weight: bold; font-size:0.75rem; }
-
     .log-container { background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:10px; margin-top:12px; }
-    .log-header { font-weight:800; font-size:0.8rem; color:var(--secondary); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; }
     .log-list { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
-    .log-list::-webkit-scrollbar { width: 5px; }
-    .log-list::-webkit-scrollbar-track { background: transparent; }
-    .log-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     .log-item { display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px; border-radius:6px; border:1px solid #f3f4f6; }
-    .log-time { font-weight:900; color:var(--primary); margin-right:4px; font-variant-numeric:tabular-nums; }
   </style>
 </head>
 <body>
@@ -234,6 +198,7 @@
     let firebaseConectado = false;
     let conectadoAhora = false;
     let cacheCargada = false;
+    let editandoHeaderActivo = false;
     
     window.modoEdicion = false;
     window.modoMarcador = null; 
@@ -242,16 +207,10 @@
     window.initialLoadDone = false; 
     
     window.onlineCount = 1; 
-    window.countApp = 0;
-    window.countWeb = 0;
-    window.totalInstalaciones = 0;
     window.onlineUsersMap = {}; 
-    
-    window.mostrandoPlantilla = false;
     window.currentAvisoMatchId = null;
 
     const CLAVE_SECRETA = "padresfsf";
-
     const esApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const tipoConexion = esApp ? 'app' : 'web';
 
@@ -270,18 +229,8 @@
 
     window.safeArray = function(data) {
         if (!data) return [];
-        if (Array.isArray(data)) {
-            return data.filter(function(item) { return item !== null && item !== undefined; });
-        }
-        if (typeof data === 'object') {
-            var arr = [];
-            for (var key in data) {
-                if (data.hasOwnProperty(key) && data[key] !== null && data[key] !== undefined) {
-                    arr.push(data[key]);
-                }
-            }
-            return arr;
-        }
+        if (Array.isArray(data)) return data.filter(item => item !== null && item !== undefined);
+        if (typeof data === 'object') return Object.keys(data).map(k => data[k]).filter(item => item !== null && item !== undefined);
         return [data];
     };
 
@@ -290,17 +239,11 @@
         if (copia.config) {
             copia.config.telegramToken = "";
             if (Array.isArray(copia.config.plantilla)) {
-                copia.config.plantilla.forEach(j => {
-                    j.pin = "";
-                    j.pin1 = "";
-                    j.pin2 = "";
-                });
+                copia.config.plantilla.forEach(j => { j.pin = ""; j.pin1 = ""; j.pin2 = ""; });
             }
         }
         if (Array.isArray(copia.partidos)) {
-            copia.partidos.forEach(p => {
-                p.pinMarcador = "";
-            });
+            copia.partidos.forEach(p => { p.pinMarcador = ""; });
         }
         return copia;
     }
@@ -311,82 +254,68 @@
             localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(copiaSegura));
         } catch (e) {
             try {
-                if (copiaSegura.partidos) {
-                    copiaSegura.partidos.forEach(p => { p.foto = ""; p.fotoActa = ""; });
-                }
+                if (copiaSegura.partidos) copiaSegura.partidos.forEach(p => { p.foto = ""; p.fotoActa = ""; });
                 localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(copiaSegura));
-            } catch (err) {
-                console.warn("No se pudo guardar caché offline TEST:", err);
-            }
+            } catch (err) { console.warn("No se pudo guardar caché offline TEST:", err); }
         }
     }
+
+    const datosIniciales = {
+      config: { 
+         equipo: "AD ALCORCÓN FSF 'B' [TEST]", 
+         categoria: "Entorno de Pruebas • v. 3.46 TEST", 
+         fases: ["1ª Fase"], 
+         logo: "", 
+         plantilla: [],
+         telegramToken: "",
+         telegramChatId: "",
+         mensajesRapidos: ["🧤 ¡Paradón!", "🥅 ¡Al palo!", "🟨 Tarjeta Amarilla", "🟥 Tarjeta Roja"]
+      },
+      partidos: [{ id: Date.now(), fase: "1ª Fase", jornada: "Jornada 1", local: "AD ALCORCÓN FSF 'B' [TEST]", visitante: "RIVAL PRUEBA", golesL: "", golesV: "", faltasL: 0, faltasV: 0, estadoPeriodo: "", eventos: [] }]
+    };
 
     function normalizarDatos(data) {
-        if (!data.config || typeof data.config !== 'object') {
-            data.config = Object.assign({}, datosIniciales.config);
-        }
-        if (!data.config.mensajeAnimo) data.config.mensajeAnimo = "¡Vamos chicas! (TEST) 💛";
-        if (!data.config.telegramToken) data.config.telegramToken = "";
-        if (!data.config.telegramChatId) data.config.telegramChatId = "";
-        if (!data.config.plantilla) data.config.plantilla = []; 
-        if (data.config.mostrarDorsales === undefined) data.config.mostrarDorsales = false;
-        if (data.config.horasAviso === undefined) data.config.horasAviso = 24; 
-        if (data.config.maxAvisos === undefined) data.config.maxAvisos = 2; 
-        if (data.config.recordatorioPartido === undefined) data.config.recordatorioPartido = true; 
-        if (data.config.recordatorioConfirmacion === undefined) data.config.recordatorioConfirmacion = true; 
-        if (data.config.delegadoWA === undefined) data.config.delegadoWA = false; 
-        
-        data.config.mensajesRapidos = window.safeArray(data.config.mensajesRapidos);
-        if (data.config.mensajesRapidos.length === 0) {
-            data.config.mensajesRapidos = datosIniciales.config.mensajesRapidos;
-        }
-
+        if (!data.config || typeof data.config !== 'object') data.config = Object.assign({}, datosIniciales.config);
         data.config.fases = window.safeArray(data.config.fases);
+        if (data.config.fases.length === 0) data.config.fases = ["1ª Fase"];
         data.partidos = window.safeArray(data.partidos);
-
-        if (data.config.fases.length === 0) {
-           let uniqueFases = [];
-           data.partidos.forEach(function(p) {
-               let f = p.fase || "1ª Fase";
-               if (uniqueFases.indexOf(f) === -1) uniqueFases.push(f);
-           });
-           data.config.fases = uniqueFases.length > 0 ? uniqueFases : ["1ª Fase"];
-        }
-        
-        if (data.config.plantilla) {
-            data.config.plantilla.forEach(j => {
-                if (j.pin !== undefined && j.pin1 === undefined) { 
-                    j.pin1 = j.pin; 
-                }
-            });
-            data.config.plantilla.sort(function(a, b) {
-                return a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'});
-            });
-        }
-
-        data.partidos.forEach((p, idx) => { 
-           if(!p.id) p.id = Date.now() + idx; 
-           if(!p.fase) p.fase = "1ª Fase"; 
-           p.eventos = window.safeArray(p.eventos);
-           if(p.mostrarMaps === undefined) p.mostrarMaps = (p.ocultarEnlacesWa === true) ? false : true;
-           if(p.mostrarWaze === undefined) p.mostrarWaze = (p.ocultarEnlacesWa === true) ? false : true;
-           if(!p.pinMarcador) p.pinMarcador = "";
-           if(p.oculto === undefined) p.oculto = false; 
-           if(p.duracionParte === undefined) p.duracionParte = 25;
-           if(p.duracionDescanso === undefined) p.duracionDescanso = 10;
-           if(p.golesL === undefined) p.golesL = "";
-           if(p.golesV === undefined) p.golesV = "";
-           if(p.faltasL === undefined) p.faltasL = 0;
-           if(p.faltasV === undefined) p.faltasV = 0;
-           if(p.fotoActa === undefined) p.fotoActa = ""; 
-           if(p.convocatoriaActiva === undefined) p.convocatoriaActiva = false; 
-           if(!p.asistencia) p.asistencia = {}; 
-           if(!p.motivos) p.motivos = {}; 
-           if(!p.nivelRival) p.nivelRival = "Desconocido"; 
+        data.partidos.forEach((p, idx) => {
+            if (!p.id) p.id = Date.now() + idx;
+            if (!p.fase) p.fase = "1ª Fase";
+            p.eventos = window.safeArray(p.eventos);
+            if (p.faltasL === undefined) p.faltasL = 0;
+            if (p.faltasV === undefined) p.faltasV = 0;
         });
-
         return data;
     }
+
+    function guardarDatos() {
+        if (!firebaseConectado || !conectadoAhora) {
+            if (ultimoSnapshot) { appData = JSON.parse(ultimoSnapshot); renderApp(); }
+            alert("⏳ Sin conexión con Firebase (TEST). El cambio no se ha guardado.");
+            return;
+        }
+        guardarCacheOffline(appData);
+        set(appRef, appData);
+    }
+
+    window.guardarConfigHeader = function() {
+        const inpEq = document.getElementById('editHeaderEquipo');
+        const inpCat = document.getElementById('editHeaderCategoria');
+        if (!inpEq || !inpCat) return;
+        appData.config.equipo = inpEq.value.trim() || "EQUIPO TEST";
+        appData.config.categoria = inpCat.value.trim();
+        editandoHeaderActivo = false;
+        guardarDatos();
+        renderApp();
+    };
+
+    window.handleHeaderKey = function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            window.guardarConfigHeader();
+        }
+    };
 
     window.renderFaltasHTML = function(m, index, editable) {
       const fL = parseInt(m.faltasL) || 0;
@@ -397,12 +326,8 @@
       }).join('');
       const alertaL = fL >= 5 ? '<span class="fouls-alert">⚠️ DOBLE PENALTI</span>' : '';
       const alertaV = fV >= 5 ? '<span class="fouls-alert">⚠️ DOBLE PENALTI</span>' : '';
-      const ctrL = editable
-        ? '<button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'L\',-1)">-</button><button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'L\',1)">+1</button>'
-        : '';
-      const ctrV = editable
-        ? '<button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'V\',-1)">-</button><button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'V\',1)">+1</button>'
-        : '';
+      const ctrL = editable ? '<button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'L\',-1)">-</button><button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'L\',1)">+1</button>' : '';
+      const ctrV = editable ? '<button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'V\',-1)">-</button><button class="btn-foul" onclick="window.cambiarFalta(' + index + ',\'V\',1)">+1</button>' : '';
       return (
         '<div class="fouls-bar">' +
           '<div class="fouls-team"><span>Faltas L: <b>' + fL + '</b></span><div class="fouls-pips">' + pips(fL) + '</div>' + ctrL + alertaL + '</div>' +
@@ -420,716 +345,236 @@
       if (delta > 0) {
         const eq = lado === 'L' ? (m.local || 'Local') : (m.visitante || 'Visitante');
         const aviso = nuevo >= 5 ? ' (🚨 ' + nuevo + 'ª falta — DOBLE PENALTI)' : ' (' + nuevo + 'ª falta)';
-        const evId = window.agregarEventoRegistro(index, '🟨 Falta acumulada ' + eq + aviso);
-        guardarDatos();
-        window.enviarFlashTelegram(index, evId);
-      } else {
-        guardarDatos();
+        window.agregarEventoRegistro(index, '🟨 Falta acumulada ' + eq + aviso);
       }
+      guardarDatos();
     };
 
     window.limpiarCache = function() {
-        if(confirm("¿Forzar actualización de la App TEST? Esto limpiará la caché de prueba de este dispositivo.")) {
+        if (confirm("¿Forzar actualización de la App TEST? Esto limpiará la caché de prueba de este dispositivo.")) {
             localStorage.removeItem(OFFLINE_CACHE_KEY);
+            const targetUrl = window.location.pathname + '?equipo=' + encodeURIComponent(idEquipoActual) + '&reload=' + Date.now();
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                    for(let registration of registrations) { 
-                        if (registration.active && registration.active.scriptURL.includes('sw-test.js')) {
-                            registration.unregister();
-                        }
-                    }
+                navigator.serviceWorker.getRegistrations().then(regs => {
+                    regs.forEach(r => { if (r.active && r.active.scriptURL.includes('sw-test.js')) r.unregister(); });
                 });
             }
             if ('caches' in window) {
-                caches.keys().then(keys => {
-                    Promise.all(keys.filter(k => k.includes('futsal-test-')).map(k => caches.delete(k))).then(() => {
-                        window.location.href = window.location.pathname + '?equipo=' + encodeURIComponent(idEquipoActual) + '&reload=' + Date.now();
-                    });
-                });
+                caches.keys().then(keys => Promise.all(keys.filter(k => k.includes('futsal-test-')).map(k => caches.delete(k))))
+                    .finally(() => window.location.replace(targetUrl));
             } else {
-                window.location.href = window.location.pathname + '?equipo=' + encodeURIComponent(idEquipoActual) + '&reload=' + Date.now();
+                window.location.replace(targetUrl);
             }
         }
     };
 
-    window.ordenarPlantilla = function() {
-        if (appData.config && appData.config.plantilla && appData.config.plantilla.length > 0) {
-            appData.config.plantilla.sort(function(a, b) {
-                return a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'});
-            });
-        }
-    };
-
-    window.abrirFoto = function(src) {
-        document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox').style.display = 'block';
-    };
-    window.cerrarFoto = function() {
-        document.getElementById('lightbox').style.display = 'none';
-    };
-
-    let wakeLock = null;
-    async function solicitarWakeLock() {
-      if ('wakeLock' in navigator && wakeLock === null) {
-        try { wakeLock = await navigator.wakeLock.request('screen'); } 
-        catch (err) { console.error("Lock error", err); }
-      }
-    }
-    document.addEventListener('visibilitychange', async function() {
-      if (document.visibilityState === 'visible') { solicitarWakeLock(); }
-    });
-    document.addEventListener('click', solicitarWakeLock, { once: true });
-    document.addEventListener('touchstart', solicitarWakeLock, { once: true });
+    window.abrirFoto = src => { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').style.display = 'block'; };
+    window.cerrarFoto = () => { document.getElementById('lightbox').style.display = 'none'; };
 
     const connectedRef = ref(db, '.info/connected');
     const myConnId = Date.now() + '_' + Math.floor(Math.random()*1000);
     const myConnectionsRef = ref(db, 'online_' + idEquipoActual + '/' + myConnId);
-    
+
     window.updateOnlineIdentity = function() {
-        let idName = localStorage.getItem('mi_identidad_test');
-        let identity = "";
-        if (window.modoEdicion) {
-            identity = "👑 Administrador TEST" + (idName ? " (" + idName + ")" : "");
-        } else if (window.modoMarcador !== null) {
-            identity = "📝 Delegado TEST" + (idName ? " (" + idName + ")" : "");
-        } else {
-            identity = idName || "👤 Aficionado TEST (" + tipoConexion + ")";
-        }
+        let identity = window.modoEdicion ? "👑 Administrador TEST" : "👤 Aficionado TEST (" + tipoConexion + ")";
         set(myConnectionsRef, identity);
     };
 
-    window.desvincularDispositivo = function() {
-        if (confirm("¿Seguro que quieres borrar tu PIN de TEST en este dispositivo?")) {
-            localStorage.removeItem('mi_jugadora_pin_test');
-            localStorage.removeItem('mi_identidad_test');
-            window.updateOnlineIdentity();
-            renderApp();
-            alert("✅ Dispositivo TEST desvinculado.");
-        }
-    };
-
-    onValue(connectedRef, (snap) => {
-      conectadoAhora = (snap.val() === true);
-      if (conectadoAhora) {
-        onDisconnect(myConnectionsRef).remove();
-        window.updateOnlineIdentity();
-      }
+    onValue(connectedRef, snap => {
+        conectadoAhora = (snap.val() === true);
+        if (conectadoAhora) { onDisconnect(myConnectionsRef).remove(); window.updateOnlineIdentity(); }
     });
 
-    onValue(ref(db, 'online_' + idEquipoActual), (snap) => {
-       window.countApp = 0;
-       window.countWeb = 0;
-       window.onlineUsersMap = snap.val() || {};
-       if (snap.exists()) {
-           const usuarios = snap.val();
-           for(let key in usuarios) {
-               let val = String(usuarios[key]).toLowerCase();
-               if(val.indexOf('app') !== -1) window.countApp++;
-               else window.countWeb++;
-           }
-       }
-       window.onlineCount = Object.keys(window.onlineUsersMap).length;
-       if (firebaseConectado || cacheCargada) renderApp(); 
+    onValue(ref(db, 'online_' + idEquipoActual), snap => {
+        window.onlineUsersMap = snap.val() || {};
+        window.onlineCount = Object.keys(window.onlineUsersMap).length;
+        if (firebaseConectado || cacheCargada) renderApp();
     });
 
-    onValue(statsRef, (snap) => {
-       window.totalInstalaciones = snap.val() || 0;
-       if (firebaseConectado || cacheCargada) renderApp();
-    });
-
-    function registrarInstalacion() {
-        runTransaction(statsRef, (currentData) => {
-            return (currentData || 0) + 1;
-        });
-    }
-
+    const statsRefInit = statsRef;
     if (esApp && !localStorage.getItem('app_instalada_registrada_test')) {
         localStorage.setItem('app_instalada_registrada_test', 'true');
-        registrarInstalacion();
+        runTransaction(statsRefInit, d => (d || 0) + 1);
     }
 
-    const datosIniciales = {
-      config: { 
-         equipo: "AD ALCORCÓN FSF 'B' [TEST]", 
-         categoria: "Entorno de Pruebas • v. 3.46 TEST", 
-         fases: ["1ª Fase"], 
-         logo: "", 
-         plantilla: [],
-         mostrarDorsales: false, 
-         horasAviso: 24,
-         maxAvisos: 2,
-         recordatorioPartido: true,
-         recordatorioConfirmacion: true,
-         delegadoWA: false,
-         mensajeAnimo: "¡Vamos chicas! (TEST) 💛",
-         telegramToken: "",
-         telegramChatId: "",
-         mensajesRapidos: [
-            "🧤 ¡Paradón de nuestra portera!",
-            "🥅 ¡Uy! ¡Tiro al palo!",
-            "🔥 ¡Ocasión clarísima!",
-            "⏱️ Tiempo muerto Local",
-            "⏱️ Tiempo muerto Visitante",
-            "🟨 Tarjeta Amarilla",
-            "🟥 Tarjeta Roja",
-            "⚠️ 5 Faltas acumuladas"
-         ]
-      },
-      partidos: [{ id: Date.now(), fase: "1ª Fase", jornada: "Jornada 1", fecha: "", hora: "", horaPresentacion: "", local: "AD ALCORCÓN FSF 'B' [TEST]", visitante: "RIVAL PRUEBA", lugar: "Pendiente confirmar", linkMapa: "", mostrarMaps: true, mostrarWaze: true, golesL: "", golesV: "", faltasL: 0, faltasV: 0, goleadoresL: "", goleadoresV: "", foto: "", fotoActa: "", estadoPeriodo: "", timerActivo: false, tiempoAcumulado: 0, horaReal: "", horaFinReal: "", duracionParte: 25, duracionDescanso: 10, eventos: [], pinMarcador: "", oculto: false, convocatoriaActiva: false, asistencia: {}, motivos: {}, nivelRival: "Desconocido" }]
-    };
-
-    window.formatearFecha = function(fechaOriginal) {
-      if (!fechaOriginal) return '';
-      const partes = String(fechaOriginal).split('-');
-      if (partes.length === 3) { return partes[2] + '/' + partes[1] + '/' + partes[0]; }
-      return fechaOriginal;
-    };
-
     window.toggleEdicion = function() {
-      if (!window.modoEdicion && window.modoMarcador === null) {
-        let pass = prompt("Contraseña de administrador o PIN de delegado (TEST):");
-        if (pass === CLAVE_SECRETA) { 
-           window.modoEdicion = true; 
-           window.modoMarcador = null;
-           window.updateOnlineIdentity();
-           renderApp(); 
-        } else if (pass !== null && pass.trim() !== "") {
-           let pinBuscado = pass.trim();
-           let indexDelegado = -1;
-           for(let i=0; i<appData.partidos.length; i++){
-               if(appData.partidos[i].pinMarcador && appData.partidos[i].pinMarcador === pinBuscado) {
-                   indexDelegado = i; break;
-               }
-           }
-           if (indexDelegado !== -1) {
-              window.modoMarcador = indexDelegado;
-              window.modoEdicion = false;
-              window.currentFase = appData.partidos[indexDelegado].fase || "1ª Fase";
-              window.updateOnlineIdentity();
-              renderApp();
-           } else {
-              alert("Contraseña o PIN incorrecto.");
-           }
+        if (!window.modoEdicion && window.modoMarcador === null) {
+            let pass = prompt("Contraseña de administrador o PIN de delegado (TEST):");
+            if (pass === CLAVE_SECRETA) {
+                window.modoEdicion = true;
+                editandoHeaderActivo = false;
+                window.updateOnlineIdentity();
+                renderApp();
+            } else if (pass !== null && pass.trim() !== "") {
+                alert("Contraseña o PIN incorrecto.");
+            }
+        } else {
+            window.modoEdicion = false;
+            window.modoMarcador = null;
+            editandoHeaderActivo = false;
+            window.updateOnlineIdentity();
+            renderApp();
         }
-      } else {
-        window.modoEdicion = false;
-        window.modoMarcador = null;
-        window.updateOnlineIdentity();
-        renderApp();
-      }
     };
 
     try {
         const cachedStr = localStorage.getItem(OFFLINE_CACHE_KEY);
         if (cachedStr) {
             appData = normalizarDatos(JSON.parse(cachedStr));
-            if (!window.currentFase || appData.config.fases.indexOf(window.currentFase) === -1) {
-                window.currentFase = appData.config.fases[0] || "1ª Fase";
-            }
+            window.currentFase = appData.config.fases[0] || "1ª Fase";
             cacheCargada = true;
             document.getElementById('status').innerText = '🟠 Cargando datos TEST guardados... conectando con Firebase';
             renderApp();
         }
-    } catch (e) {
-        console.warn("Error leyendo caché offline TEST:", e);
-    }
+    } catch (e) { console.warn("Error leyendo caché offline TEST:", e); }
 
-    onValue(appRef, (snapshot) => {
-      try {
-          firebaseConectado = true;
-          const data = snapshot.val();
-          document.getElementById('status').innerText = '🟢 En línea (TEST) - Nodo: ' + idEquipoActual;
-          
-          if (data) {
+    onValue(appRef, snapshot => {
+        firebaseConectado = true;
+        const data = snapshot.val();
+        document.getElementById('status').innerText = '🟢 En línea (TEST) - Nodo: ' + idEquipoActual;
+        if (data) {
             appData = normalizarDatos(data);
             ultimoSnapshot = JSON.stringify(appData);
             guardarCacheOffline(appData);
-
-            const matchIdParam = urlParams.get('match');
-            if (matchIdParam && !window.initialLoadDone) {
-               let targetMatch = appData.partidos.find(p => p.id == matchIdParam);
-               if (targetMatch) {
-                   window.currentFase = targetMatch.fase || "1ª Fase";
-                   window.filtroVista = "todos"; 
-                   window.scrollToMatchId = matchIdParam; 
-               }
-               window.initialLoadDone = true; 
-            } else if (!window.currentFase || appData.config.fases.indexOf(window.currentFase) === -1) {
-               window.currentFase = appData.config.fases[0] || "1ª Fase";
+            if (!window.currentFase || appData.config.fases.indexOf(window.currentFase) === -1) {
+                window.currentFase = appData.config.fases[0] || "1ª Fase";
             }
             renderApp();
-          } else { 
-            set(appRef, datosIniciales); 
-          }
-      } catch (err) {
-          console.error(err);
-          document.getElementById('status').innerHTML = '<span style="color:red; font-weight:bold;">❌ ERROR INTERNO: ' + err.message + '</span>';
-      }
+        } else {
+            set(appRef, datosIniciales);
+        }
     });
 
-    function guardarDatos() { 
-        if (!firebaseConectado || !conectadoAhora) {
-            if (ultimoSnapshot) {
-                appData = JSON.parse(ultimoSnapshot);
-                renderApp();
-            }
-            alert("⏳ Sin conexión con Firebase (TEST). El cambio no se ha guardado.");
-            return;
-        }
-        guardarCacheOffline(appData);
-        set(appRef, appData); 
-    }
-    window.actualizarConfig = function(campo, valor) { appData.config[campo] = valor; guardarDatos(); };
-
-    window.toggleTimer = function(index) {
-      let m = appData.partidos[index];
-      if (!m) return;
-      if (m.estadoPeriodo === 'Final' && !confirm("⚠️ Este partido ha finalizado. ¿Quieres tocar el cronómetro de todos modos?")) return;
-      if (!m.estadoPeriodo || m.estadoPeriodo === 'Sin empezar' || m.estadoPeriodo === 'Pendiente') {
-        alert("ℹ️ Inicia primero la 1ª o 2ª Parte en el desplegable 'Acción partido'.");
-        return;
-      }
-      if (m.timerActivo) {
-        let diff = Math.floor((Date.now() - (m.timerInicio || Date.now())) / 1000);
-        m.tiempoAcumulado = m.estadoPeriodo === 'Descanso' ? Math.max(0, (m.tiempoAcumulado || 0) - diff) : (m.tiempoAcumulado || 0) + diff;
-        m.timerActivo = false;
-      } else {
-        m.timerInicio = Date.now();
-        m.timerActivo = true;
-      }
-      guardarDatos();
-    };
-
-    window.instruccionesDelegado = function() {
-      alert("🎯 GUÍA RÁPIDA DE DELEGADO (TEST)\n\n1. Usa 'Acción partido' para iniciar 1ª Parte, Descanso, 2ª Parte (reinicia faltas) y Final.\n2. Usa Play/Parar para pausar el crono.\n3. Usa +1 para sumar goles y faltas (5ª falta = doble penalti).\n4. Usa 'Rápido...' o 'Escribir' para el minuto a minuto.");
-    };
-
-    window.configurarTelegram = function() {
-      let tokenActual = (appData.config && appData.config.telegramToken) ? appData.config.telegramToken : "";
-      let chatActual = (appData.config && appData.config.telegramChatId) ? appData.config.telegramChatId : "";
-      let nuevoToken = prompt("🤖 TOKEN Bot Telegram (TEST):", tokenActual);
-      if (nuevoToken === null) return;
-      let nuevoChat = prompt("💬 CHAT ID Telegram (TEST):", chatActual);
-      if (nuevoChat === null) return;
-      appData.config.telegramToken = nuevoToken.trim();
-      appData.config.telegramChatId = nuevoChat.trim();
-      guardarDatos();
-      alert("✅ Configuración de Telegram (TEST) guardada.");
+    window.agregarEventoRegistro = function(index, texto) {
+        let m = appData.partidos[index];
+        if (!m.eventos) m.eventos = [];
+        m.eventos.unshift({ id: Date.now() + Math.random(), texto, hora: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
     };
 
     window.anadirPartido = function() {
-      let rival = prompt("⚽ ¿Cómo se llama el equipo rival?", "Nuevo Rival TEST");
-      if (!rival) return; 
-      let lugarOp = prompt("📍 1. En Casa (Local) / 2. Fuera (Visitante)", "1");
-      if (!lugarOp) return; 
-      let miEquipo = (appData.config && appData.config.equipo) ? appData.config.equipo : "EQUIPO TEST";
-      let equipoLocal = lugarOp.trim() === "2" ? rival : miEquipo;
-      let equipoVisitante = lugarOp.trim() === "2" ? miEquipo : rival;
-      let contador = appData.partidos.filter(p => (p.fase || "1ª Fase") === window.currentFase).length;
-      appData.partidos.push({ id: Date.now(), fase: window.currentFase, jornada: "Jornada " + (contador + 1), fecha: "", hora: "", horaPresentacion: "", local: equipoLocal, visitante: equipoVisitante, lugar: "Pendiente confirmar", linkMapa: "", mostrarMaps: true, mostrarWaze: true, golesL: "", golesV: "", faltasL: 0, faltasV: 0, goleadoresL: "", goleadoresV: "", foto: "", fotoActa: "", estadoPeriodo: "", timerActivo: false, tiempoAcumulado: 0, horaReal: "", horaFinReal: "", duracionParte: 25, duracionDescanso: 10, eventos: [], pinMarcador: "", oculto: false, convocatoriaActiva: false, asistencia: {}, motivos: {}, nivelRival: "Desconocido" });
-      guardarDatos();
-    };
-
-    window.avisarDirectoWA = function(index) {
-      const m = appData.partidos[index];
-      const appUrl = window.location.origin + window.location.pathname + "?equipo=" + encodeURIComponent(idEquipoActual) + "&match=" + m.id;
-      const eq = (appData.config && appData.config.equipo) ? appData.config.equipo : "EQUIPO TEST";
-      const texto = "👋 ¡Hola familias! (TEST) 💛\n\nDirecto aquí:\n👉 " + appUrl + "\n\n¡Vamos " + eq + "! 💪💛";
-      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(texto), '_blank');
-    };
-
-    window.enviarRecordatorioWA = function(index) {
-      const m = appData.partidos[index];
-      const appUrl = window.location.origin + window.location.pathname + "?equipo=" + encodeURIComponent(idEquipoActual) + "&match=" + m.id;
-      const texto = "📢 *RECORDATORIO (TEST)* ⚽\n\n" + (m.local || 'Local') + " vs " + (m.visitante || 'Visitante') + "\n👉 " + appUrl;
-      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(texto), '_blank');
-    };
-
-    window.forzarAvisoPadres = function(index) {
-      if(confirm("🔔 ¿Forzar el aviso TEST a los pendientes?")) {
-        appData.partidos[index].triggerAviso = Date.now();
+        let rival = prompt("⚽ ¿Cómo se llama el equipo rival?", "Nuevo Rival TEST");
+        if (!rival) return;
+        let miEquipo = appData.config.equipo || "EQUIPO TEST";
+        let contador = appData.partidos.filter(p => (p.fase || "1ª Fase") === window.currentFase).length;
+        appData.partidos.push({ id: Date.now(), fase: window.currentFase, jornada: "Jornada " + (contador + 1), local: miEquipo, visitante: rival, golesL: "", golesV: "", faltasL: 0, faltasV: 0, estadoPeriodo: "", eventos: [] });
         guardarDatos();
-        alert("✅ Señal enviada en TEST.");
-      }
-    };
-
-    window.mostrarAvisoPartido = function(m, index) {
-      window.currentAvisoMatchId = m.id;
-      let rivalTxt = m.visitante || 'Rival';
-      let pedirConfirmacion = appData.config.recordatorioConfirmacion && m.convocatoriaActiva;
-      let html = '<p><strong>' + (m.fecha ? window.formatearFecha(m.fecha) : 'Sin fecha') + ' ' + (m.hora || '') + '</strong> contra <strong>' + rivalTxt + '</strong>.</p>';
-      if (pedirConfirmacion) {
-        html += '<button class="btn-aviso-close" onclick="window.cerrarAvisoPartido(true); setTimeout(function(){ window.marcarAsistenciaPadre(' + index + '); }, 300);">🔑 Introducir PIN y Confirmar</button>' +
-                '<div style="margin-top:16px;"><button onclick="window.cerrarAvisoPartido(false)" style="background:transparent; border:none; color:#6b7280; text-decoration:underline; font-size:0.8rem; cursor:pointer;">Recordármelo luego</button></div>';
-      } else {
-        html += '<button class="btn-aviso-close" onclick="window.cerrarAvisoPartido(true);">¡Entendido!</button>';
-      }
-      document.getElementById('aviso-text').innerHTML = html;
-      document.getElementById('aviso-modal').style.display = 'flex';
-    };
-
-    window.cerrarAvisoPartido = function(definitivo = false) {
-      if(window.currentAvisoMatchId) {
-        if (definitivo) localStorage.setItem('aviso_partido_test_' + window.currentAvisoMatchId, 'true');
-      }
-      document.getElementById('aviso-modal').style.display = 'none';
-    };
-
-    window.togglePlantilla = function() { window.mostrandoPlantilla = !window.mostrandoPlantilla; renderApp(); };
-    window.resetearPinJugadora = function(i) { appData.config.plantilla[i].pin1 = "1234"; appData.config.plantilla[i].pin = "1234"; appData.config.plantilla[i].pinCambiado = false; guardarDatos(); };
-    window.updateJugadora = function(i, c, v) { appData.config.plantilla[i][c] = v; if (c === 'nombre') window.ordenarPlantilla(); guardarDatos(); };
-    window.borrarJugadora = function(i) { if(confirm("¿Borrar jugadora en TEST?")) { appData.config.plantilla.splice(i, 1); guardarDatos(); } };
-    window.addJugadora = function() {
-      let d = document.getElementById('new-dorsal').value.trim();
-      let n = document.getElementById('new-nombre').value.trim();
-      let p1 = document.getElementById('new-pin1').value.trim();
-      let p2 = document.getElementById('new-pin2').value.trim();
-      if (!n || (!p1 && !p2)) { alert("❌ Nombre y PIN obligatorios."); return; }
-      appData.config.plantilla.push({dorsal: d, nombre: n, pin1: p1, pin2: p2, pin: p1, pinCambiado: false});
-      window.ordenarPlantilla();
-      guardarDatos();
-    };
-
-    window.actualizarAsistencia = function(index, nombre, estado) {
-      let m = appData.partidos[index];
-      if (!m.asistencia) m.asistencia = {};
-      if (!m.motivos) m.motivos = {};
-      m.asistencia[nombre] = estado;
-      guardarDatos();
-    };
-
-    window.marcarAsistenciaPadre = function(index) {
-      if (!firebaseConectado || !conectadoAhora) {
-        alert("⏳ Espera a tener conexión (TEST) para confirmar asistencia.");
-        return;
-      }
-      let plantilla = appData.config.plantilla || [];
-      let pin = localStorage.getItem('mi_jugadora_pin_test');
-      if (!pin) {
-        pin = prompt("🔑 Introduce tu PIN secreto (TEST):");
-        if (!pin) return;
-        pin = pin.trim();
-      }
-      let jugadora = plantilla.find(j => (j.pin1 && j.pin1 === pin) || (j.pin2 && j.pin2 === pin) || (j.pin && j.pin === pin));
-      if (!jugadora) {
-        alert("❌ PIN incorrecto en TEST.");
-        localStorage.removeItem('mi_jugadora_pin_test');
-        return;
-      }
-      localStorage.setItem('mi_jugadora_pin_test', pin);
-      localStorage.setItem('mi_identidad_test', "Familia de " + jugadora.nombre);
-      window.updateOnlineIdentity();
-      let opcion = prompt("Asistencia para " + jugadora.nombre + " (TEST):\n1. Sí voy\n2. No asiste\n3. Lesión\n4. Baja último min.\n5. Borrar");
-      if (!opcion) return;
-      let m = appData.partidos[index];
-      if (!m.asistencia) m.asistencia = {};
-      if (opcion === "5") m.asistencia[jugadora.nombre] = "";
-      else if (opcion === "1") m.asistencia[jugadora.nombre] = "SiVoy";
-      else if (opcion === "2") m.asistencia[jugadora.nombre] = "NoAsiste";
-      else if (opcion === "3") m.asistencia[jugadora.nombre] = "Lesion";
-      else if (opcion === "4") m.asistencia[jugadora.nombre] = "UltimaHora";
-      guardarDatos();
-    };
-
-    window.enviarTelegramRaw = function(texto) {
-      const token = appData.config && appData.config.telegramToken;
-      const chatId = appData.config && appData.config.telegramChatId;
-      if (!token || !chatId) return;
-      fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text: texto, disable_web_page_preview: true })
-      }).catch(err => console.error("Error Telegram TEST:", err));
-    };
-
-    window.compartirWA = function(index) {
-      const m = appData.partidos[index];
-      const appUrl = window.location.origin + window.location.pathname + "?equipo=" + encodeURIComponent(idEquipoActual) + "&match=" + m.id;
-      const texto = "🧪 *[TEST]* " + (m.local || 'Local') + " " + (m.golesL || '-') + " - " + (m.golesV || '-') + " " + (m.visitante || 'Visitante') + "\n🟨 Faltas: L " + (m.faltasL || 0) + " / V " + (m.faltasV || 0) + "\n👉 " + appUrl;
-      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(texto), '_blank');
-    };
-
-    window.descargarImagen = function(index) {
-      const cardElement = document.getElementById('tarjeta-' + index);
-      html2canvas(cardElement, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
-        const link = document.createElement('a');
-        link.download = 'TEST_Partido_' + index + '.jpg';
-        link.href = canvas.toDataURL('image/jpeg');
-        link.click();
-      });
-    };
-
-    window.compartirFlashWA = function(index, evId) {
-      const m = appData.partidos[index];
-      const ev = (m.eventos || []).find(e => e.id == evId);
-      if (!ev) return;
-      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent("🧪 *[TEST]* " + ev.texto), '_blank');
-    };
-
-    window.enviarFlashTelegram = function(index, evId) {
-      const m = appData.partidos[index];
-      const ev = (m.eventos || []).find(e => e.id == evId);
-      if (!ev) return;
-      window.enviarTelegramRaw("🧪 [TEST] " + ev.texto);
-    };
-
-    window.enviarResumenTelegram = function(index) {
-      const m = appData.partidos[index];
-      window.enviarTelegramRaw("🧪 [TEST] " + (m.local || 'Local') + " " + (m.golesL || '-') + "-" + (m.golesV || '-') + " " + (m.visitante || 'Visitante') + " | Faltas L " + (m.faltasL || 0) + " / V " + (m.faltasV || 0));
-      alert("✅ Enviado a Telegram (TEST).");
-    };
-
-    window.actualizarDato = function(index, campo, valor) {
-      appData.partidos[index][campo] = valor;
-      guardarDatos();
-    };
-
-    window.editarMensajesRapidos = function() {
-      let nuevo = prompt("Añadir mensaje rápido (TEST):");
-      if (nuevo && nuevo.trim()) {
-        appData.config.mensajesRapidos.push(nuevo.trim());
-        guardarDatos();
-      }
-    };
-
-    window.agregarEventoRegistro = function(index, texto) {
-      let m = appData.partidos[index];
-      if (!m.eventos) m.eventos = [];
-      let newId = Date.now() + Math.floor(Math.random()*1000);
-      m.eventos.unshift({ id: newId, texto: texto, min: "-", periodo: m.estadoPeriodo || "Previo", hora: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
-      return newId;
-    };
-
-    window.borrarEvento = function(index, evId) {
-      appData.partidos[index].eventos = (appData.partidos[index].eventos || []).filter(e => e.id != evId);
-      guardarDatos();
-    };
-
-    window.editarEvento = function(index, evId) {
-      let ev = (appData.partidos[index].eventos || []).find(e => e.id == evId);
-      if (!ev) return;
-      let txt = prompt("Editar evento (TEST):", ev.texto);
-      if (txt && txt.trim()) { ev.texto = txt.trim(); guardarDatos(); }
-    };
-
-    window.agregarEventoManual = function(index) {
-      let txt = prompt("Mensaje para el directo (TEST):");
-      if (txt && txt.trim()) {
-        let evId = window.agregarEventoRegistro(index, "🎙️ " + txt.trim());
-        guardarDatos();
-        window.enviarFlashTelegram(index, evId);
-      }
-    };
-
-    window.agregarEventoRapido = function(index, sel) {
-      if (!sel.value) return;
-      let evId = window.agregarEventoRegistro(index, sel.value);
-      sel.value = "";
-      guardarDatos();
-      window.enviarFlashTelegram(index, evId);
     };
 
     window.cambiarEstadoPeriodo = function(index, valor) {
-      if (!valor) return;
-      let m = appData.partidos[index];
-      if (valor === "Pendiente") { m.estadoPeriodo = ""; m.timerActivo = false; }
-      else {
+        if (!valor) return;
+        let m = appData.partidos[index];
         m.estadoPeriodo = valor;
-        if (valor === "1ª Parte" || valor === "2ª Parte") {
-          if (m.golesL === "") m.golesL = 0;
-          if (m.golesV === "") m.golesV = 0;
-          if (valor === "2ª Parte") {
+        if (valor === "1ª Parte" && m.golesL === "") { m.golesL = 0; m.golesV = 0; }
+        if (valor === "2ª Parte") {
             m.faltasL = 0;
             m.faltasV = 0;
-          }
-          m.tiempoAcumulado = 0;
-          m.timerActivo = true;
-          m.timerInicio = Date.now();
-          if (valor === "2ª Parte") {
             window.agregarEventoRegistro(index, "🔄 Inicio 2ª Parte: faltas acumuladas reiniciadas a 0");
-          } else {
-            window.agregarEventoRegistro(index, "Estado: " + valor);
-          }
         } else {
-          m.timerActivo = false;
-          window.agregarEventoRegistro(index, "Estado: " + valor);
+            window.agregarEventoRegistro(index, "Estado: " + valor);
         }
-      }
-      guardarDatos();
-    };
-
-    window.restarGol = function(index, eq) {
-      let m = appData.partidos[index];
-      if (eq === 'L') m.golesL = Math.max(0, (parseInt(m.golesL) || 0) - 1);
-      else m.golesV = Math.max(0, (parseInt(m.golesV) || 0) - 1);
-      guardarDatos();
-    };
-
-    window.sumarGol = function(index, eq) {
-      let m = appData.partidos[index];
-      if (eq === 'L') m.golesL = (parseInt(m.golesL) || 0) + 1;
-      else m.golesV = (parseInt(m.golesV) || 0) + 1;
-      window.agregarEventoRegistro(index, "⚽ GOL " + (eq === 'L' ? m.local : m.visitante));
-      guardarDatos();
-    };
-
-    window.resetCrono = function(index) {
-      appData.partidos[index].tiempoAcumulado = 0;
-      appData.partidos[index].timerInicio = Date.now();
-      guardarDatos();
-    };
-
-    window.resetearPartido = function(index) {
-      if (confirm("¿Resetear partido en TEST?")) {
-        let m = appData.partidos[index];
-        m.estadoPeriodo = ""; m.timerActivo = false; m.tiempoAcumulado = 0;
-        m.golesL = ""; m.golesV = ""; m.faltasL = 0; m.faltasV = 0;
-        m.eventos = []; m.asistencia = {}; m.motivos = {};
         guardarDatos();
-      }
     };
 
-    window.borrarPartido = function(index) {
-      if (confirm("¿Borrar partido en TEST?")) { appData.partidos.splice(index, 1); guardarDatos(); }
-    };
-
-    window.procesarFotoEspecial = function(event, index, campo) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const MAX_W = 1024;
-          const scale = img.width > MAX_W ? MAX_W / img.width : 1;
-          canvas.width = img.width * scale; canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          window.actualizarDato(index, campo, canvas.toDataURL('image/jpeg', 0.8));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.procesarLogo = function(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => window.actualizarConfig('logo', e.target.result);
-      reader.readAsDataURL(file);
-    };
-
+    window.restarGol = (i, eq) => { let m = appData.partidos[i]; if (eq==='L') m.golesL = Math.max(0,(parseInt(m.golesL)||0)-1); else m.golesV = Math.max(0,(parseInt(m.golesV)||0)-1); guardarDatos(); };
+    window.sumarGol = (i, eq) => { let m = appData.partidos[i]; if (eq==='L') m.golesL = (parseInt(m.golesL)||0)+1; else m.golesV = (parseInt(m.golesV)||0)+1; window.agregarEventoRegistro(i, "⚽ GOL " + (eq==='L'?m.local:m.visitante)); guardarDatos(); };
+    window.resetearPartido = i => { if (confirm("¿Resetear partido en TEST?")) { let m = appData.partidos[i]; m.estadoPeriodo=""; m.golesL=""; m.golesV=""; m.faltasL=0; m.faltasV=0; m.eventos=[]; guardarDatos(); } };
+    window.borrarPartido = i => { if (confirm("¿Borrar partido en TEST?")) { appData.partidos.splice(i,1); guardarDatos(); } };
     window.cambiarFase = f => { window.currentFase = f; renderApp(); };
     window.setFiltro = f => { window.filtroVista = f; renderApp(); };
-    window.nuevaFase = () => {
-      let n = prompt("Nueva fase (TEST):");
-      if (n && !appData.config.fases.includes(n)) { appData.config.fases.push(n); window.currentFase = n; guardarDatos(); }
-    };
-    window.renombrarFase = oldN => {
-      let n = prompt("Renombrar fase:", oldN);
-      if (n && n !== oldN) {
-        let i = appData.config.fases.indexOf(oldN);
-        if (i > -1) appData.config.fases[i] = n;
-        appData.partidos.forEach(p => { if (p.fase === oldN) p.fase = n; });
-        window.currentFase = n; guardarDatos();
-      }
-    };
-    window.borrarFase = fName => {
-      if (appData.config.fases.length <= 1) return;
-      if (confirm("¿Borrar fase en TEST?")) {
-        appData.config.fases = appData.config.fases.filter(f => f !== fName);
-        appData.partidos = appData.partidos.filter(p => (p.fase || "1ª Fase") !== fName);
-        window.currentFase = appData.config.fases[0]; guardarDatos();
-      }
-    };
-    window.moverFase = dir => {
-      let i = appData.config.fases.indexOf(window.currentFase);
-      let j = i + dir;
-      if (i > -1 && j >= 0 && j < appData.config.fases.length) {
-        [appData.config.fases[i], appData.config.fases[j]] = [appData.config.fases[j], appData.config.fases[i]];
-        guardarDatos();
-      }
-    };
+    window.nuevaFase = () => { let n = prompt("Nueva fase (TEST):"); if (n && !appData.config.fases.includes(n)) { appData.config.fases.push(n); window.currentFase = n; guardarDatos(); } };
+    window.compartirWA = i => { const m = appData.partidos[i]; const txt = "🧪 *[TEST]* " + m.local + " " + (m.golesL||'-') + "-" + (m.golesV||'-') + " " + m.visitante + " | Faltas L " + (m.faltasL||0) + "/V " + (m.faltasV||0); window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(txt), '_blank'); };
+    window.descargarImagen = i => { html2canvas(document.getElementById('tarjeta-' + i), { backgroundColor:'#ffffff', scale:2 }).then(c => { const a = document.createElement('a'); a.download = 'TEST_Partido_' + i + '.jpg'; a.href = c.toDataURL('image/jpeg'); a.click(); }); };
 
     function renderApp() {
-      const header = document.getElementById('mainHeader');
-      const eq = (appData.config && appData.config.equipo) ? appData.config.equipo : "EQUIPO TEST";
-      const cat = (appData.config && appData.config.categoria) ? appData.config.categoria : "";
-      const badgeHtml = '<div id="onlineBadge">🧪 TEST • 👁️ ' + window.onlineCount + ' online</div>';
-      const verBadge = '<div class="version-badge" onclick="alert(\'Entorno TEST v. 3.46 aislado de OFICIAL\')">v. 3.46 TEST</div>';
+        const header = document.getElementById('mainHeader');
+        const eq = (appData.config && appData.config.equipo) ? appData.config.equipo : "EQUIPO TEST";
+        const cat = (appData.config && appData.config.categoria) ? appData.config.categoria : "";
 
-      if (window.modoEdicion) {
-        header.innerHTML = badgeHtml + verBadge +
-          '<div class="header-edit" style="margin-top:26px;">' +
-            '<input type="text" class="title-input" value="' + eq + '" onchange="window.actualizarConfig(\'equipo\', this.value)">' +
-            '<input type="text" value="' + cat + '" onchange="window.actualizarConfig(\'categoria\', this.value)">' +
-          '</div><button id="btnLock" onclick="window.toggleEdicion()">🔓</button>';
-      } else {
-        header.innerHTML = badgeHtml + verBadge +
-          (appData.config.logo ? '<img src="' + appData.config.logo + '" class="header-logo">' : '') +
-          '<h1>' + eq + '</h1><p>' + cat + '</p><button id="btnLock" onclick="window.toggleEdicion()">🔒</button>';
-      }
+        const topBar =
+            '<div class="header-top">' +
+              '<div id="onlineBadge">🧪 TEST • 👁️ ' + window.onlineCount + ' online</div>' +
+              '<div class="header-top-right">' +
+                '<div class="version-badge" onclick="alert(\'Entorno TEST v. 3.46 aislado de OFICIAL\')">v. 3.46 TEST</div>' +
+                '<button id="btnLock" onclick="window.toggleEdicion()">' + (window.modoEdicion ? '🔓' : '🔒') + '</button>' +
+              '</div>' +
+            '</div>';
 
-      const tabsMenu = document.getElementById('tabsMenu');
-      tabsMenu.innerHTML = '<div class="tabs-wrapper">' +
-        (appData.config.fases || []).map(f => '<button class="tab-btn ' + (f === window.currentFase ? 'active' : '') + '" onclick="window.cambiarFase(\'' + f + '\')">' + f + '</button>').join('') +
-        (window.modoEdicion ? '<button class="tab-btn action-tab" onclick="window.nuevaFase()">➕ Fase</button>' : '') +
-      '</div>';
+        if (window.modoEdicion) {
+            const valEq = editandoHeaderActivo ? (document.getElementById('editHeaderEquipo')?.value ?? eq) : eq;
+            const valCat = editandoHeaderActivo ? (document.getElementById('editHeaderCategoria')?.value ?? cat) : cat;
+            header.innerHTML = topBar +
+                '<div class="header-edit">' +
+                  '<input id="editHeaderEquipo" type="text" class="title-input" value="' + valEq.replace(/"/g, '&quot;') + '" onfocus="window.__markHeaderEdit()" onkeydown="window.handleHeaderKey(event)">' +
+                  '<input id="editHeaderCategoria" type="text" value="' + valCat.replace(/"/g, '&quot;') + '" onfocus="window.__markHeaderEdit()" onkeydown="window.handleHeaderKey(event)">' +
+                  '<button class="btn-save-header" onclick="window.guardarConfigHeader()">💾 Guardar cabecera</button>' +
+                '</div>';
+        } else {
+            header.innerHTML = topBar +
+                (appData.config.logo ? '<img src="' + appData.config.logo + '" class="header-logo">' : '') +
+                '<h1>' + eq + '</h1><p>' + cat + '</p>';
+        }
 
-      const filterMenu = document.getElementById('filterMenu');
-      filterMenu.innerHTML = (!window.modoEdicion && window.modoMarcador === null)
-        ? '<div class="filter-wrapper">' +
-            '<button class="filter-btn ' + (window.filtroVista==='proximo'?'active':'') + '" onclick="window.setFiltro(\'proximo\')">🔥 Próximo</button>' +
-            '<button class="filter-btn ' + (window.filtroVista==='todos'?'active':'') + '" onclick="window.setFiltro(\'todos\')">📅 Todos</button>' +
-          '</div>' : '';
+        const tabsMenu = document.getElementById('tabsMenu');
+        tabsMenu.innerHTML = '<div class="tabs-wrapper">' +
+            (appData.config.fases || []).map(f => '<button class="tab-btn ' + (f === window.currentFase ? 'active' : '') + '" onclick="window.cambiarFase(\'' + f + '\')">' + f + '</button>').join('') +
+            (window.modoEdicion ? '<button class="tab-btn action-tab" onclick="window.nuevaFase()">➕ Fase</button>' : '') +
+        '</div>';
 
-      const container = document.getElementById('matchList');
-      container.innerHTML = '';
-      let indiceProximo = appData.partidos.findIndex(p => (p.fase || "1ª Fase") === window.currentFase && p.estadoPeriodo !== 'Final');
+        const filterMenu = document.getElementById('filterMenu');
+        filterMenu.innerHTML = (!window.modoEdicion && window.modoMarcador === null)
+            ? '<div class="filter-wrapper">' +
+                '<button class="filter-btn ' + (window.filtroVista==='proximo'?'active':'') + '" onclick="window.setFiltro(\'proximo\')">🔥 Próximo</button>' +
+                '<button class="filter-btn ' + (window.filtroVista==='todos'?'active':'') + '" onclick="window.setFiltro(\'todos\')">📅 Todos</button>' +
+              '</div>' : '';
 
-      appData.partidos.forEach((m, index) => {
-        if ((m.fase || "1ª Fase") !== window.currentFase) return;
-        if (!window.modoEdicion && window.filtroVista === 'proximo' && index !== indiceProximo) return;
-        const card = document.createElement('div');
-        card.className = 'card local';
-        card.id = 'tarjeta-' + index;
-        const esEditable = window.modoEdicion || window.modoMarcador === index;
-        const eventosHtml = (m.eventos || []).slice(0, 6).map(ev => '<div class="log-item"><span>' + ev.texto + '</span><b>' + (ev.hora || '') + '</b></div>').join('');
-        card.innerHTML =
-          '<div class="card-header"><span>' + (m.jornada || '') + '</span><span class="badge badge-local">' + (m.estadoPeriodo || 'TEST') + '</span></div>' +
-          '<div class="vs-container"><div class="team home">' + (m.local || '') + '</div><div class="score-display"><span>' + (m.golesL === '' ? '-' : m.golesL) + '</span><span>:</span><span>' + (m.golesV === '' ? '-' : m.golesV) + '</span></div><div class="team away">' + (m.visitante || '') + '</div></div>' +
-          window.renderFaltasHTML(m, index, esEditable) +
-          (window.modoEdicion ?
-            '<div class="score-inputs" style="justify-content:center; margin:8px 0; flex-wrap:wrap;">' +
-              '<button class="btn-goal-sub" onclick="window.restarGol(' + index + ',\'L\')">-1</button>' +
-              '<button class="btn-goal" onclick="window.sumarGol(' + index + ',\'L\')">+1 L</button>' +
-              '<button class="btn-goal" onclick="window.sumarGol(' + index + ',\'V\')">+1 V</button>' +
-              '<button class="btn-goal-sub" onclick="window.restarGol(' + index + ',\'V\')">-1</button>' +
-              '<select onchange="window.cambiarEstadoPeriodo(' + index + ', this.value)" style="padding:6px; border-radius:6px;">' +
-                '<option value="">Parte...</option>' +
-                '<option value="1ª Parte">1ª Parte</option>' +
-                '<option value="Descanso">Descanso</option>' +
-                '<option value="2ª Parte">2ª Parte (reinicia faltas)</option>' +
-                '<option value="Final">Final</option>' +
-              '</select>' +
-              '<button class="btn-goal-sub" onclick="window.resetearPartido(' + index + ')">↺</button>' +
-              '<button class="btn-delete-item" onclick="window.borrarPartido(' + index + ')">🗑️</button>' +
-            '</div>' : '') +
-          '<div class="botones-accion">' +
-            '<button class="btn-action btn-wa" onclick="window.compartirWA(' + index + ')">💬 WA</button>' +
-            '<button class="btn-action btn-img" onclick="window.descargarImagen(' + index + ')">📸 Imagen</button>' +
-          '</div>' +
-          (eventosHtml ? '<div class="log-container"><div class="log-list">' + eventosHtml + '</div></div>' : '');
-        container.appendChild(card);
-      });
+        const container = document.getElementById('matchList');
+        container.innerHTML = '';
+        let indiceProximo = appData.partidos.findIndex(p => (p.fase || "1ª Fase") === window.currentFase && p.estadoPeriodo !== 'Final');
 
-      const adminControls = document.getElementById('adminControls');
-      adminControls.innerHTML = window.modoEdicion
-        ? '<button class="btn-add-match" onclick="window.anadirPartido()">➕ Añadir Partido (TEST)</button>' +
-          '<button class="btn-new-season" onclick="window.limpiarCache()" style="background:#ef4444;">🔄 Forzar Actualización TEST</button>'
-        : '';
+        appData.partidos.forEach((m, index) => {
+            if ((m.fase || "1ª Fase") !== window.currentFase) return;
+            if (!window.modoEdicion && window.filtroVista === 'proximo' && index !== indiceProximo) return;
+            const card = document.createElement('div');
+            card.className = 'card local';
+            card.id = 'tarjeta-' + index;
+            const esEditable = window.modoEdicion || window.modoMarcador === index;
+            const eventosHtml = (m.eventos || []).slice(0, 6).map(ev => '<div class="log-item"><span>' + ev.texto + '</span><b>' + (ev.hora || '') + '</b></div>').join('');
+            card.innerHTML =
+                '<div class="card-header"><span>' + (m.jornada || '') + '</span><span class="badge badge-local">' + (m.estadoPeriodo || 'TEST') + '</span></div>' +
+                '<div class="vs-container"><div class="team home">' + (m.local || '') + '</div><div class="score-display"><span>' + (m.golesL === '' ? '-' : m.golesL) + '</span><span>:</span><span>' + (m.golesV === '' ? '-' : m.golesV) + '</span></div><div class="team away">' + (m.visitante || '') + '</div></div>' +
+                window.renderFaltasHTML(m, index, esEditable) +
+                (window.modoEdicion ?
+                    '<div class="score-inputs" style="justify-content:center; margin:8px 0; flex-wrap:wrap;">' +
+                      '<button class="btn-goal-sub" onclick="window.restarGol(' + index + ',\'L\')">-1</button>' +
+                      '<button class="btn-goal" onclick="window.sumarGol(' + index + ',\'L\')">+1 L</button>' +
+                      '<button class="btn-goal" onclick="window.sumarGol(' + index + ',\'V\')">+1 V</button>' +
+                      '<button class="btn-goal-sub" onclick="window.restarGol(' + index + ',\'V\')">-1</button>' +
+                      '<select onchange="window.cambiarEstadoPeriodo(' + index + ', this.value)" style="padding:6px; border-radius:6px;">' +
+                        '<option value="">Parte...</option>' +
+                        '<option value="1ª Parte">1ª Parte</option>' +
+                        '<option value="Descanso">Descanso</option>' +
+                        '<option value="2ª Parte">2ª Parte (reinicia faltas)</option>' +
+                        '<option value="Final">Final</option>' +
+                      '</select>' +
+                      '<button class="btn-goal-sub" onclick="window.resetearPartido(' + index + ')">↺</button>' +
+                      '<button class="btn-delete-item" onclick="window.borrarPartido(' + index + ')">🗑️</button>' +
+                    '</div>' : '') +
+                '<div class="botones-accion">' +
+                  '<button class="btn-action btn-wa" onclick="window.compartirWA(' + index + ')">💬 WA</button>' +
+                  '<button class="btn-action btn-img" onclick="window.descargarImagen(' + index + ')">📸 Imagen</button>' +
+                '</div>' +
+                (eventosHtml ? '<div class="log-container"><div class="log-list">' + eventosHtml + '</div></div>' : '');
+            container.appendChild(card);
+        });
+
+        const adminControls = document.getElementById('adminControls');
+        adminControls.innerHTML = window.modoEdicion
+            ? '<button class="btn-add-match" onclick="window.anadirPartido()">➕ Añadir Partido (TEST)</button>' +
+              '<button class="btn-new-season" onclick="window.limpiarCache()" style="background:#ef4444;">🔄 Forzar Actualización TEST</button>'
+            : '';
     }
+
+    window.__markHeaderEdit = () => { editandoHeaderActivo = true; };
   </script>
 
   <script>
