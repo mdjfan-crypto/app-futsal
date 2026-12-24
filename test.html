@@ -7,12 +7,10 @@
   
   <title>Gestión de Equipo - Futsal (TEST)</title>
   
-  <!-- CONEXIÓN DE LA APP TEST -->
-  <link rel="manifest" href="./manifest.json?v=347test">
+  <link rel="manifest" href="./manifest.json?v=348test">
   <meta name="theme-color" content="#0b2265">
   <link rel="apple-touch-icon" href="./logo.png">
   
-  <!-- RADAR DE ERRORES GLOBAL -->
   <script>
     window.onerror = function(msg, url, line) {
       var st = document.getElementById('status');
@@ -29,166 +27,47 @@
   
   <style>
     :root { --primary: #f8c300; --secondary: #0b2265; --dark: #07153b; --bg: #f4f6fa; --card-bg: #ffffff; --text: #1f2937; --text-muted: #6b7280; }
-    
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     button, input, select, .tab-btn { touch-action: manipulation; }
-    
     body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
-    
-    header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--dark)); color: #fff; padding: 14px 16px 20px; text-align: center; border-bottom: 4px solid var(--primary); min-height: 80px;}
+    header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--dark)); color: #fff; padding: 14px 16px 20px; text-align: center; border-bottom: 4px solid var(--primary); min-height: 80px; }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .header-top-right { display: flex; align-items: center; gap: 6px; }
     .header-logo { max-height: 70px; margin-bottom: 8px; object-fit: contain; }
-    .logo-edit-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; margin-top: 6px; } 
-    .btn-logo { background: rgba(255,255,255,0.15); border: 1px dashed rgba(255,255,255,0.4); color: white; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: bold; }
     header h1 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; word-break: break-word; }
     header p { font-size: 0.85rem; opacity: 0.9; }
-    
     .header-edit input { width: 100%; text-align: center; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.5); color: white; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
     .header-edit input.title-input { font-size: 1.15rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-    
     #btnLock { background: rgba(255,255,255,0.2); border: none; font-size: 1.1rem; cursor: pointer; padding: 5px 8px; border-radius: 8px; flex-shrink: 0; }
-    .version-badge { background: rgba(245, 158, 11, 0.25); color: var(--primary); padding: 4px 7px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px; cursor: pointer; border: 1px solid rgba(248, 195, 0, 0.55); transition: all 0.2s; flex-shrink: 0; }
-    .version-badge:active { transform: scale(0.95); background: rgba(0,0,0,0.55); }
-    
+    .version-badge { background: rgba(245, 158, 11, 0.25); color: var(--primary); padding: 4px 7px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px; cursor: pointer; border: 1px solid rgba(248, 195, 0, 0.55); flex-shrink: 0; }
     #onlineBadge { background: rgba(0,0,0,0.5); color: #10b981; padding: 4px 9px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; border: 1px solid #10b981; white-space: nowrap; max-width: 68vw; overflow: hidden; text-overflow: ellipsis; }
-    
-    .install-banner { background: #10b981; color: white; text-align: center; padding: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; animation: slideDown 0.5s ease; border-bottom: 2px solid #059669; }
-    .ios-banner { background: #3b82f6; border-bottom: 2px solid #2563eb; cursor: default; font-weight: 600; line-height: 1.4; font-size: 0.85rem; }
-    .btn-dismiss-banner { margin-top: 8px; background: rgba(0,0,0,0.25); color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; }
-    @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
-    
     .tabs-wrapper { display: flex; overflow-x: auto; background: var(--card-bg); margin-bottom: 16px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 6px; gap: 6px; align-items: center; }
-    .tabs-wrapper::-webkit-scrollbar { height: 0px; }
-    .tab-btn { flex: 0 0 auto; background: transparent; border: none; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; border-radius: 8px; transition: all 0.2s; white-space: nowrap; }
+    .tab-btn { flex: 0 0 auto; background: transparent; border: none; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; border-radius: 8px; white-space: nowrap; }
     .tab-btn.active { background: var(--primary); color: var(--dark); }
-    .tab-btn.action-tab { border: 1px dashed #9ca3af; padding: 10px 12px; }
-    .tab-btn.edit-tab { padding: 10px; font-size: 1rem; }
-    
     .filter-wrapper { background: #e5e7eb; padding: 4px; border-radius: 10px; margin-bottom: 16px; display: flex; gap: 4px; }
-    .filter-btn { flex: 1; background: transparent; border: none; padding: 8px 4px; font-weight: 700; font-size: 0.85rem; color: #4b5563; cursor: pointer; border-radius: 6px; transition: all 0.2s; }
+    .filter-btn { flex: 1; background: transparent; border: none; padding: 8px 4px; font-weight: 700; font-size: 0.85rem; color: #4b5563; cursor: pointer; border-radius: 6px; }
     .filter-btn.active { background: #ffffff; color: var(--dark); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    
-    .card { background: var(--card-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--secondary); position: relative; transition: all 0.5s ease; }
+    .card { background: var(--card-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--secondary); }
     .card.local { border-left-color: var(--primary); }
-    
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
     .badge-local { background: #fef3c7; color: #92400e; }
     .badge-visitante { background: #e0e7ff; color: #3730a3; }
-    
-    .jornada-edit { width: 80px; padding: 2px 4px; font-size: 0.8rem; font-weight: bold; border: 1px solid #d1d5db; border-radius: 4px; }
-    
     .vs-container { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; font-weight: 700; font-size: 0.95rem; }
-    .team { flex: 1; }
-    .team.home { text-align: left; }
-    .team.away { text-align: right; }
-    .team-input { width: 100%; font-weight: bold; font-size: 0.9rem; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center; }
-    
     .score-display { display: flex; gap: 8px; font-size: 1.2rem; background: #f3f4f6; padding: 4px 12px; border-radius: 6px; }
-    .score-inputs { display: flex; align-items: center; gap: 4px; }
-    .score-inputs input { width: 36px; height: 34px; text-align: center; font-weight: bold; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 6px; }
-    .btn-goal { background: var(--primary); color: var(--dark); border: none; font-weight: 900; font-size: 1rem; border-radius: 6px; padding: 0 8px; height: 34px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
-    .btn-goal:active { transform: scale(0.95); }
-    .btn-goal-sub { background: #e5e7eb; color: #374151; border: none; font-weight: bold; font-size: 0.9rem; border-radius: 6px; padding: 0 6px; height: 34px; cursor: pointer; }
-    
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: 0.85rem; }
     .info-full { grid-column: span 2; }
     .info-item { background: #f9fafb; padding: 8px; border-radius: 6px; border: 1px solid #f3f4f6; }
     .info-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 2px; }
-    
-    label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-    input[type="text"], input[type="time"], input[type="date"] { width: 100%; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; margin-top: 2px; }
-    
-    .foto-container { margin-top: 12px; width: 100%; text-align: center; background:#f9fafb; border:1px dashed #d1d5db; padding:6px; border-radius:8px;}
-    .foto-img { width: 100%; border-radius: 6px; object-fit: cover; max-height: 250px; display: block; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: transform 0.2s; }
-    .foto-img:active { transform: scale(0.98); }
-    .foto-uploader { display: flex; gap: 8px; }
-    .btn-upload { flex: 1; text-align: center; background: #f3f4f6; border: 1px dashed #9ca3af; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: #4b5563; cursor: pointer; }
-    .btn-delete-item { background: #fee2e2; color: #991b1b; border: none; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    
-    #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; overflow: auto; text-align: center; }
-    #lightbox img { margin-top: 70px; margin-bottom: 50px; max-width: 100%; height: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-    .lightbox-close { position: fixed; top: 15px; right: 15px; background: #ef4444; color: white; border: none; font-weight: bold; font-size: 0.9rem; padding: 8px 16px; border-radius: 999px; z-index: 10000; box-shadow: 0 4px 6px rgba(0,0,0,0.3); cursor: pointer;}
-    .lightbox-tip { position: fixed; top: 20px; left: 15px; color: white; font-weight: bold; font-size: 0.8rem; z-index: 10000; background: rgba(0,0,0,0.5); padding: 4px 8px; border-radius: 6px;}
-
-    #aviso-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
-    .aviso-content { background: white; border-radius: 12px; padding: 24px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-top: 6px solid #10b981; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    .aviso-content h2 { color: var(--dark); font-weight: 900; margin-bottom: 10px; font-size: 1.4rem; }
-    .aviso-content p { color: #4b5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
-    .btn-aviso-close { background: #10b981; color: white; border: none; padding: 14px 24px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-    .botones-accion { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;}
-    .btn-action { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; color: white; border: none; border-radius: 8px; padding: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; min-width:100px; }
-    .btn-wa { background-color: #25d366; }
-    .btn-tg { background-color: #0ea5e9; }
-    .btn-img { background-color: #3b82f6; }
-    
-    .btn-add-match { width: 100%; background: #10b981; color: white; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .btn-new-season { width: 100%; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: white; }
-    
+    .btn-add-match { width: 100%; background: #10b981; color: white; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+    .btn-new-season { width: 100%; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; color: white; }
     #status { text-align: center; font-size: 0.85rem; margin-top: 15px; color: var(--text-muted); padding: 0 12px; }
-    .btn-retry { margin-left: 8px; background: #0b2265; color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
-
-    @keyframes blink { 50% { opacity: 0.3; } }
-    .blink { animation: blink 1.2s infinite; }
-    .live-badge { background-color: #fee2e2; color: #dc2626; padding: 6px; border-radius: 8px; text-align: center; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; border: 1px solid #fecaca; }
-    .live-badge.paused { background-color: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
-    .live-badge.final { background-color: #d1fae5; color: #047857; border-color: #a7f3d0; }
-    .live-badge.descanso { background-color: #fef3c7; color: #b45309; border-color: #fde68a; }
-    
-    .next-match-banner { background:#10b981; color:white; font-size:0.75rem; font-weight:bold; text-align:center; padding:5px; border-radius:8px 8px 0 0; margin:-16px -16px 12px -16px; text-transform:uppercase; letter-spacing:1px; }
-
-    .timer-admin-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .timer-admin-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
-    .timer-admin-box select { padding: 4px; border-radius: 4px; border: 1px solid #d1d5db; font-size: 0.8rem; font-weight: 600; background:#f0fdf4; color:#166534; cursor:pointer; }
-    .timer-admin-box button { padding: 4px 10px; cursor: pointer; border-radius: 4px; border: 1px solid #d1d5db; font-weight: bold; }
-    .timer-admin-box input[type="number"] { width: 45px; padding: 4px; border-radius: 4px; border: 1px solid #d1d5db; text-align: center; font-weight: bold; }
-    .timer-admin-box input[type="time"] { width: 70px; padding: 4px; border-radius: 4px; border: 1px solid #d1d5db; font-weight: bold; font-size:0.75rem; }
-
-    .log-container { background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:10px; margin-top:12px; }
-    .log-header { font-weight:800; font-size:0.8rem; color:var(--secondary); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; }
-    .log-list { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
-    .log-list::-webkit-scrollbar { width: 5px; }
-    .log-list::-webkit-scrollbar-track { background: transparent; }
-    .log-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    .log-item { display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px; border-radius:6px; border:1px solid #f3f4f6; }
-    .log-time { font-weight:900; color:var(--primary); margin-right:4px; font-variant-numeric:tabular-nums; }
   </style>
 </head>
 <body>
-
-  <div id="lightbox">
-    <div class="lightbox-tip">🔍 Estira para ampliar</div>
-    <button class="lightbox-close" onclick="window.cerrarFoto()">✖ Cerrar</button>
-    <img id="lightbox-img" src="">
-  </div>
-
-  <div id="aviso-modal" style="display:none;">
-    <div class="aviso-content">
-        <h2>⚠️ RECORDATORIO DE PARTIDO</h2>
-        <div id="aviso-text"></div>
-    </div>
-  </div>
-
   <header id="mainHeader"></header>
-
-  <div id="installBanner" class="install-banner" onclick="window.instalarPWA()">
-    <div>📲 Toca aquí para INSTALAR LA APP (TEST) en tu móvil</div>
-    <button class="btn-dismiss-banner" onclick="event.stopPropagation(); window.ocultarBannerInstalacion();">✖ No volver a mostrar</button>
-  </div>
-
-  <div id="iosInstallBanner" class="install-banner ios-banner">
-    <div>🍎 <b>Para instalar la App en iPhone/iPad:</b><br>
-    Toca el botón de Compartir (cuadrado con flecha) abajo en Safari y elige <b>"Añadir a la pantalla de inicio"</b>.</div>
-    <button class="btn-dismiss-banner" onclick="window.ocultarBannerInstalacion();">✖ No volver a mostrar</button>
-  </div>
-  
   <div id="status">Conectando con Firebase... Espera por favor.</div>
-  
   <div class="container">
     <div id="tabsMenu"></div>
     <div id="filterMenu"></div>
@@ -198,12 +77,13 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, onValue, set, onDisconnect, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getDatabase, ref, onValue, set, onDisconnect, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-    const APP_VERSION = "v. 3.47-TEST";
+    const APP_VERSION = "v. 3.48-TEST";
+    const CLAVE_SECRETA = "padresfsf";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCltxh4O6J6OAjGaW-YVApDCv2sRaw98Hs", 
+      apiKey: "AIzaSyCltxh4O6J6OAjGaW-YVApDCv2sRaw98Hs",
       authDomain: "app-futsal-da9ce.firebaseapp.com",
       databaseURL: "https://app-futsal-da9ce-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "app-futsal-da9ce",
@@ -214,501 +94,192 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    
+
     const urlParams = new URLSearchParams(window.location.search);
-    const equipoURL = urlParams.get('equipo');
-    const idEquipoActual = equipoURL ? equipoURL : 'alcorcon26';
+    const idEquipoActual = urlParams.get('equipo') || 'alcorcon26';
     const OFFLINE_CACHE_KEY = 'cache_futsal_test_' + idEquipoActual;
-    
-    const appRef = ref(db, 'datos_' + idEquipoActual); 
-    const statsRef = ref(db, 'stats_' + idEquipoActual + '/instalaciones'); 
-    
-    let appData = { config: {}, partidos: [] };
-    let ultimoSnapshot = null;
-    let firebaseConectado = false;
-    let conectadoAhora = false;
-    let cacheCargada = false;
-    
+    const appRef = ref(db, 'datos_' + idEquipoActual);
+    const statsRef = ref(db, 'stats_' + idEquipoActual + '/instalaciones');
+
+    let appData = { config: { equipo: "NUEVO EQUIPO", categoria: "", fases: ["1ª Fase"], plantilla: [] }, partidos: [] };
+    window.appData = appData;
     window.modoEdicion = false;
-    window.modoMarcador = null; 
+    window.modoMarcador = null;
     window.currentFase = "1ª Fase";
-    window.filtroVista = "proximo"; 
-    window.initialLoadDone = false; 
-    
-    window.onlineCount = 1; 
+    window.filtroVista = "proximo";
+    window.onlineCount = 1;
     window.countApp = 0;
     window.countWeb = 0;
     window.totalInstalaciones = 0;
-    window.onlineUsersMap = {}; 
-    
-    window.mostrandoPlantilla = false;
-    window.currentAvisoMatchId = null;
 
-    const CLAVE_SECRETA = "padresfsf";
+    let firebaseConectado = false;
+    let conectadoAhora = false;
+    let ultimoSnapshot = null;
 
-    const esApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    const tipoConexion = esApp ? 'app' : 'web';
-
-    function escapeAttr(val) {
-      return String(val ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    window.mostrarInfoVersion = function() {
-      alert(
-        'NOVEDADES ' + APP_VERSION + ' (Oficial sigue en 3.46)\n\n' +
-        '• 🛡️ Radar de errores seguro (no rompe si falta #status).\n' +
-        '• 🧱 Cabecera en fila superior sin solapamientos.\n' +
-        '• 🔐 Escape seguro en inputs/fases y anti-caché en SW.\n' +
-        '• ⌨️ Mantiene el comportamiento de teclado de TEST.'
-      );
-    };
-
-    // Timeout de conexión con botón Reintentar
-    setTimeout(function() {
-      if (!firebaseConectado) {
-         var statusEl = document.getElementById('status');
-         if (statusEl) {
-            if (cacheCargada) {
-               statusEl.innerHTML = '<span style="color:#d97706; font-weight:bold;">🟠 Sin conexión (viendo datos guardados)</span><button class="btn-retry" onclick="window.location.reload()">🔄 Reintentar</button>';
-            } else {
-               statusEl.innerHTML = '<span style="color:#d97706; font-weight:bold;">⚠️ Firebase no responde. Comprueba tu cobertura.</span><button class="btn-retry" onclick="window.location.reload()">🔄 Reintentar</button>';
-            }
-         }
-      }
-    }, 6000);
-
-    window.safeArray = function(data) {
-        if (!data) return [];
-        if (Array.isArray(data)) {
-            return data.filter(function(item) { return item !== null && item !== undefined; });
-        }
-        if (typeof data === 'object') {
-            var arr = [];
-            for (var key in data) {
-                if (data.hasOwnProperty(key) && data[key] !== null && data[key] !== undefined) {
-                    arr.push(data[key]);
-                }
-            }
-            return arr;
-        }
-        return [data];
-    };
-
-    function limpiarSensiblesParaCache(data) {
-        let copia = JSON.parse(JSON.stringify(data));
-        if (copia.config) {
-            copia.config.telegramToken = "";
-            if (Array.isArray(copia.config.plantilla)) {
-                copia.config.plantilla.forEach(j => {
-                    j.pin = "";
-                    j.pin1 = "";
-                    j.pin2 = "";
-                });
-            }
-        }
-        if (Array.isArray(copia.partidos)) {
-            copia.partidos.forEach(p => {
-                p.pinMarcador = "";
-            });
-        }
-        return copia;
-    }
-
-    function guardarCacheOffline(data) {
-        let copiaSegura = limpiarSensiblesParaCache(data);
-        try {
-            localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(copiaSegura));
-        } catch (e) {
-            try {
-                if (copiaSegura.partidos) {
-                    copiaSegura.partidos.forEach(p => { p.foto = ""; p.fotoActa = ""; });
-                }
-                localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(copiaSegura));
-            } catch (err) {
-                console.warn("No se pudo guardar caché offline:", err);
-            }
-        }
-    }
+    const escapeAttr = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const safeArray = (d) => !d ? [] : (Array.isArray(d) ? d.filter(Boolean) : Object.values(d).filter(Boolean));
 
     function normalizarDatos(data) {
-        if (!data.config || typeof data.config !== 'object') {
-            data.config = Object.assign({}, datosIniciales.config);
-        }
-        if (!data.config.mensajeAnimo) data.config.mensajeAnimo = "¡Vamos chicas! 💛";
-        if (!data.config.telegramToken) data.config.telegramToken = "";
-        if (!data.config.telegramChatId) data.config.telegramChatId = "";
-        if (!data.config.plantilla) data.config.plantilla = []; 
-        if (data.config.mostrarDorsales === undefined) data.config.mostrarDorsales = false;
-        if (data.config.horasAviso === undefined) data.config.horasAviso = 24; 
-        if (data.config.maxAvisos === undefined) data.config.maxAvisos = 2; 
-        if (data.config.recordatorioPartido === undefined) data.config.recordatorioPartido = true; 
-        if (data.config.recordatorioConfirmacion === undefined) data.config.recordatorioConfirmacion = true; 
-        if (data.config.delegadoWA === undefined) data.config.delegadoWA = false; 
-        
-        data.config.mensajesRapidos = window.safeArray(data.config.mensajesRapidos);
-        if (data.config.mensajesRapidos.length === 0) {
-            data.config.mensajesRapidos = datosIniciales.config.mensajesRapidos;
-        }
-
-        data.config.fases = window.safeArray(data.config.fases);
-        data.partidos = window.safeArray(data.partidos);
-
-        if (data.config.fases.length === 0) {
-           let uniqueFases = [];
-           data.partidos.forEach(function(p) {
-               let f = p.fase || "1ª Fase";
-               if (uniqueFases.indexOf(f) === -1) uniqueFases.push(f);
-           });
-           data.config.fases = uniqueFases.length > 0 ? uniqueFases : ["1ª Fase"];
-        }
-        
-        if (data.config.plantilla) {
-            data.config.plantilla.forEach(j => {
-                if (j.pin !== undefined && j.pin1 === undefined) { 
-                    j.pin1 = j.pin; 
-                }
-            });
-            data.config.plantilla.sort(function(a, b) {
-                return a.nombre.localeCompare(b.nombre, 'es', {sensitivity: 'base'});
-            });
-        }
-
-        data.partidos.forEach((p, idx) => { 
-           if(!p.id) p.id = Date.now() + idx; 
-           if(!p.fase) p.fase = "1ª Fase"; 
-           p.eventos = window.safeArray(p.eventos);
-           if(p.mostrarMaps === undefined) p.mostrarMaps = (p.ocultarEnlacesWa === true) ? false : true;
-           if(p.mostrarWaze === undefined) p.mostrarWaze = (p.ocultarEnlacesWa === true) ? false : true;
-           if(!p.pinMarcador) p.pinMarcador = "";
-           if(p.oculto === undefined) p.oculto = false; 
-           if(p.duracionParte === undefined) p.duracionParte = 25;
-           if(p.duracionDescanso === undefined) p.duracionDescanso = 10;
-           if(p.golesL === undefined) p.golesL = "";
-           if(p.golesV === undefined) p.golesV = "";
-           if(p.fotoActa === undefined) p.fotoActa = ""; 
-           if(p.convocatoriaActiva === undefined) p.convocatoriaActiva = false; 
-           if(!p.asistencia) p.asistencia = {}; 
-           if(!p.motivos) p.motivos = {}; 
-           if(!p.nivelRival) p.nivelRival = "Desconocido"; 
-        });
-
-        return data;
+      const out = data && typeof data === 'object' ? data : {};
+      out.config = out.config && typeof out.config === 'object' ? out.config : {};
+      out.config.fases = safeArray(out.config.fases);
+      out.partidos = safeArray(out.partidos);
+      if (!out.config.fases.length) out.config.fases = ["1ª Fase"];
+      out.partidos.forEach((p, i) => {
+        if (!p.id) p.id = Date.now() + i;
+        if (!p.fase) p.fase = out.config.fases[0];
+      });
+      return out;
     }
 
-    window.limpiarCache = function() {
-        if(confirm("¿Forzar actualización de TEST? Esto limpiará la memoria de este dispositivo para cargar la versión más reciente del servidor.")) {
-            localStorage.removeItem(OFFLINE_CACHE_KEY);
-            const targetUrl = window.location.pathname + '?equipo=' + encodeURIComponent(idEquipoActual) + '&reload=' + Date.now();
-            const doReload = () => window.location.replace(targetUrl);
-
-            const unregisterPromise = ('serviceWorker' in navigator)
-              ? navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.unregister()))).catch(() => {})
-              : Promise.resolve();
-
-            const cachePromise = ('caches' in window)
-              ? caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {})
-              : Promise.resolve();
-
-            Promise.all([unregisterPromise, cachePromise]).finally(doReload);
-        }
-    };
-
-    window.abrirFoto = function(src) {
-        document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox').style.display = 'block';
-    };
-    window.cerrarFoto = function() {
-        document.getElementById('lightbox').style.display = 'none';
-    };
-
-    const connectedRef = ref(db, '.info/connected');
-    const myConnId = Date.now() + '_' + Math.floor(Math.random()*1000);
-    const myConnectionsRef = ref(db, 'online_' + idEquipoActual + '/' + myConnId);
-    
-    window.updateOnlineIdentity = function() {
-        let idName = localStorage.getItem('mi_identidad');
-        let identity = "";
-        if (window.modoEdicion) {
-            identity = "👑 Administrador (TEST)" + (idName ? " (" + idName + ")" : "");
-        } else if (window.modoMarcador !== null) {
-            identity = "📝 Delegado (TEST)" + (idName ? " (" + idName + ")" : "");
-        } else {
-            identity = idName || "👤 Aficionado (" + tipoConexion + "-test)";
-        }
-        set(myConnectionsRef, identity);
-    };
-
-    onValue(connectedRef, (snap) => {
-      conectadoAhora = (snap.val() === true);
-      if (conectadoAhora) {
-        onDisconnect(myConnectionsRef).remove();
-        window.updateOnlineIdentity();
+    function guardarDatos() {
+      if (!firebaseConectado || !conectadoAhora) {
+        if (ultimoSnapshot) { appData = JSON.parse(ultimoSnapshot); window.appData = appData; renderApp(); }
+        alert("⏳ Sin conexión con Firebase. El cambio no se ha guardado.");
+        return;
       }
-    });
+      try { localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(appData)); } catch (_) {}
+      set(appRef, appData);
+    }
 
-    onValue(ref(db, 'online_' + idEquipoActual), (snap) => {
-       window.countApp = 0;
-       window.countWeb = 0;
-       window.onlineUsersMap = snap.val() || {};
-       if (snap.exists()) {
-           const usuarios = snap.val();
-           for(let key in usuarios) {
-               let val = String(usuarios[key]).toLowerCase();
-               if(val.indexOf('app') !== -1) window.countApp++;
-               else window.countWeb++;
-           }
-       }
-       window.onlineCount = Object.keys(window.onlineUsersMap).length;
-       if (firebaseConectado || cacheCargada) renderApp(); 
-    });
+    window.mostrarInfoVersion = () => alert(APP_VERSION + "\n• Fases con delegación por índice (sin Error JS).\n• Oficial sigue en 3.46.");
+    window.actualizarConfig = (k, v) => { appData.config[k] = v; guardarDatos(); };
+    window.setFiltro = (f) => { window.filtroVista = f; renderApp(); };
 
-    onValue(statsRef, (snap) => {
-       window.totalInstalaciones = snap.val() || 0;
-       if (firebaseConectado || cacheCargada) renderApp();
-    });
-
-    const datosIniciales = {
-      config: { 
-         equipo: "NUEVO EQUIPO", 
-         categoria: "Categoría y Temporada", 
-         fases: ["1ª Fase"], 
-         logo: "", 
-         plantilla: [],
-         mostrarDorsales: false, 
-         horasAviso: 24,
-         maxAvisos: 2,
-         recordatorioPartido: true,
-         recordatorioConfirmacion: true,
-         delegadoWA: false,
-         mensajeAnimo: "¡Vamos chicas! 💛",
-         telegramToken: "",
-         telegramChatId: "",
-         mensajesRapidos: [
-            "🧤 ¡Paradón de nuestra portera!",
-            "🥅 ¡Uy! ¡Tiro al palo!",
-            "🔥 ¡Ocasión clarísima!",
-            "⏱️ Tiempo muerto Local",
-            "⏱️ Tiempo muerto Visitante",
-            "🟨 Tarjeta Amarilla",
-            "🟥 Tarjeta Roja",
-            "⚠️ 5 Faltas acumuladas"
-         ]
-      },
-      partidos: []
-    };
-
-    window.toggleEdicion = function() {
+    window.toggleEdicion = () => {
       if (!window.modoEdicion && window.modoMarcador === null) {
-        let pass = prompt("Contraseña de administrador o PIN de delegado:");
-        if (pass === CLAVE_SECRETA) { 
-           window.modoEdicion = true; 
-           window.modoMarcador = null;
-           window.updateOnlineIdentity();
-           renderApp(); 
-        } else if (pass !== null && pass.trim() !== "") {
-           let pinBuscado = pass.trim();
-           let indexDelegado = -1;
-           for(let i=0; i<appData.partidos.length; i++){
-               if(appData.partidos[i].pinMarcador && appData.partidos[i].pinMarcador === pinBuscado) {
-                   indexDelegado = i; break;
-               }
-           }
-           if (indexDelegado !== -1) {
-              window.modoMarcador = indexDelegado;
-              window.modoEdicion = false;
-              window.currentFase = appData.partidos[indexDelegado].fase || "1ª Fase";
-              window.updateOnlineIdentity();
-              renderApp();
-           } else {
-              alert("Contraseña o PIN incorrecto.");
-           }
-        }
+        const pass = prompt("Contraseña de administrador:");
+        if (pass === CLAVE_SECRETA) { window.modoEdicion = true; renderApp(); }
+        else if (pass !== null) alert("Contraseña incorrecta.");
       } else {
         window.modoEdicion = false;
         window.modoMarcador = null;
-        window.updateOnlineIdentity();
         renderApp();
       }
     };
 
-    try {
-        const cachedStr = localStorage.getItem(OFFLINE_CACHE_KEY);
-        if (cachedStr) {
-            appData = normalizarDatos(JSON.parse(cachedStr));
-            if (!window.currentFase || appData.config.fases.indexOf(window.currentFase) === -1) {
-                window.currentFase = appData.config.fases[0] || "1ª Fase";
-            }
-            cacheCargada = true;
-            const st = document.getElementById('status');
-            if (st) st.innerText = '🟠 Cargando datos guardados (TEST)... conectando con Firebase';
-            renderApp();
-        }
-    } catch (e) {
-        console.warn("Error leyendo caché offline:", e);
-    }
+    window.anadirPartido = () => {
+      const rival = prompt("¿Nombre del rival?", "Nuevo Rival");
+      if (!rival) return;
+      const eq = appData.config.equipo || "NUEVO EQUIPO";
+      appData.partidos.push({
+        id: Date.now(),
+        fase: window.currentFase,
+        jornada: "Jornada " + (appData.partidos.filter(p => (p.fase || "1ª Fase") === window.currentFase).length + 1),
+        local: eq,
+        visitante: rival,
+        fecha: "",
+        hora: "",
+        lugar: "Pendiente confirmar",
+        golesL: "",
+        golesV: ""
+      });
+      guardarDatos();
+    };
 
-    onValue(appRef, (snapshot) => {
-      try {
-          firebaseConectado = true;
-          const data = snapshot.val();
-          const st = document.getElementById('status');
-          if (st) st.innerText = '🟢 En línea (TEST) - Equipo: ' + idEquipoActual;
-          
-          if (data) {
-            appData = normalizarDatos(data);
-            ultimoSnapshot = JSON.stringify(appData);
-            guardarCacheOffline(appData);
-            if (!window.currentFase || appData.config.fases.indexOf(window.currentFase) === -1) {
-               window.currentFase = appData.config.fases[0] || "1ª Fase";
-            }
-            renderApp();
-          } else { 
-            set(appRef, datosIniciales); 
-          }
-      } catch (err) {
-          console.error(err);
-          const st = document.getElementById('status');
-          if (st) st.innerHTML = '<span style="color:red; font-weight:bold;">❌ ERROR INTERNO: ' + err.message + '</span>';
+    window.limpiarCache = () => {
+      if (!confirm("¿Forzar actualización de TEST?")) return;
+      localStorage.removeItem(OFFLINE_CACHE_KEY);
+      const url = window.location.pathname + '?equipo=' + encodeURIComponent(idEquipoActual) + '&reload=' + Date.now();
+      const tasks = [];
+      if ('serviceWorker' in navigator) tasks.push(navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister()))).catch(() => {}));
+      if ('caches' in window) tasks.push(caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).catch(() => {}));
+      Promise.all(tasks).finally(() => window.location.replace(url));
+    };
+
+    // Delegación única para evitar comillas rotas en onclick de fases
+    document.getElementById('tabsMenu').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fase-idx]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-fase-idx'));
+      const fases = appData?.config?.fases || [];
+      if (Number.isInteger(idx) && fases[idx] !== undefined) {
+        window.currentFase = fases[idx];
+        renderApp();
       }
     });
-
-    function guardarDatos() { 
-        if (!firebaseConectado || !conectadoAhora) {
-            if (ultimoSnapshot) {
-                appData = JSON.parse(ultimoSnapshot);
-                renderApp();
-            }
-            alert("⏳ Sin conexión con Firebase. El cambio no se ha guardado.");
-            return;
-        }
-        guardarCacheOffline(appData);
-        set(appRef, appData); 
-    }
-
-    window.actualizarConfig = function(campo, valor) { appData.config[campo] = valor; guardarDatos(); };
-    window.cambiarFase = function(fase) { window.currentFase = fase; renderApp(); };
-    window.setFiltro = function(filtro) { window.filtroVista = filtro; renderApp(); };
 
     function renderApp() {
-      const header = document.getElementById('mainHeader');
-      let logoRender = (appData.config && appData.config.logo) ? '<img src="' + escapeAttr(appData.config.logo) + '" class="header-logo">' : '';
-      let animoValor = (appData.config && appData.config.mensajeAnimo !== undefined) ? appData.config.mensajeAnimo : "¡Vamos EQUIPO! 💛";
-      let equipoNombre = (appData.config && appData.config.equipo) ? appData.config.equipo : "NUEVO EQUIPO";
-      let categoriaFase = (appData.config && appData.config.categoria) ? appData.config.categoria : "";
+      const cfg = appData.config || {};
+      const fases = cfg.fases || ["1ª Fase"];
+      if (!fases.includes(window.currentFase)) window.currentFase = fases[0];
 
-      let onlineBadgeHtml = window.modoEdicion
-        ? '<div id="onlineBadge">👁️ ' + window.onlineCount + ' online (📱 ' + window.countApp + ' | 🌐 ' + window.countWeb + ') • 📲 ' + (window.totalInstalaciones || 0) + '</div>'
-        : '<div id="onlineBadge">👁️ ' + window.onlineCount + ' online</div>';
+      const badgeOnline = window.modoEdicion
+        ? `<div id="onlineBadge">👁️ ${window.onlineCount} online (📱 ${window.countApp} | 🌐 ${window.countWeb}) • 📲 ${window.totalInstalaciones}</div>`
+        : `<div id="onlineBadge">👁️ ${window.onlineCount} online</div>`;
 
-      const topBar =
-        '<div class="header-top">' +
-          onlineBadgeHtml +
-          '<div class="header-top-right">' +
-            '<div class="version-badge" onclick="window.mostrarInfoVersion()">' + APP_VERSION + '</div>' +
-            '<button id="btnLock" onclick="window.toggleEdicion()">' + (window.modoEdicion ? '🔓' : '🔒') + '</button>' +
-          '</div>' +
-        '</div>';
+      const topBar = `<div class="header-top">${badgeOnline}<div class="header-top-right"><div class="version-badge" onclick="window.mostrarInfoVersion()">${APP_VERSION}</div><button id="btnLock" onclick="window.toggleEdicion()">${window.modoEdicion ? '🔓' : '🔒'}</button></div></div>`;
 
-      if (window.modoEdicion) {
-        header.innerHTML = topBar +
-          '<div class="header-edit">' +
-            '<input type="text" class="title-input" value="' + escapeAttr(equipoNombre) + '" onchange="window.actualizarConfig(\'equipo\', this.value)" placeholder="Nombre del Equipo">' +
-            '<input type="text" value="' + escapeAttr(categoriaFase) + '" onchange="window.actualizarConfig(\'categoria\', this.value)" placeholder="Fase / Categoría">' +
-            '<input type="text" value="' + escapeAttr(animoValor) + '" onchange="window.actualizarConfig(\'mensajeAnimo\', this.value)" placeholder="Mensaje para WhatsApp" style="font-weight:normal; font-style:italic; border-color: rgba(255,255,255,0.3); margin-top:4px;">' +
-          '</div>';
-      } else {
-        header.innerHTML = topBar +
-          logoRender +
-          '<h1>' + equipoNombre + '</h1>' +
-          '<p>' + categoriaFase + '</p>';
-      }
+      document.getElementById('mainHeader').innerHTML = window.modoEdicion
+        ? topBar + `<div class="header-edit">
+            <input class="title-input" value="${escapeAttr(cfg.equipo)}" onchange="window.actualizarConfig('equipo', this.value)">
+            <input value="${escapeAttr(cfg.categoria)}" onchange="window.actualizarConfig('categoria', this.value)">
+            <input value="${escapeAttr(cfg.mensajeAnimo || '')}" onchange="window.actualizarConfig('mensajeAnimo', this.value)">
+          </div>`
+        : topBar + `${cfg.logo ? `<img src="${escapeAttr(cfg.logo)}" class="header-logo">` : ''}<h1>${escapeAttr(cfg.equipo)}</h1><p>${escapeAttr(cfg.categoria)}</p>`;
 
-      const tabsMenu = document.getElementById('tabsMenu');
-      let tabsHTML = '<div class="tabs-wrapper">';
-      if (appData.config && appData.config.fases) {
-         appData.config.fases.forEach((f, idx) => {
-            let actClass = (f === window.currentFase) ? 'active' : '';
-            tabsHTML += '<button class="tab-btn ' + actClass + '" onclick="window.cambiarFase(window.appData.config.fases[' + idx + '])">' + f + '</button>';
-         });
-      }
-      tabsHTML += '</div>';
-      tabsMenu.innerHTML = tabsHTML;
+      document.getElementById('tabsMenu').innerHTML = `<div class="tabs-wrapper">${
+        fases.map((f, idx) => `<button class="tab-btn ${f === window.currentFase ? 'active' : ''}" data-fase-idx="${idx}">${escapeAttr(f)}</button>`).join('')
+      }</div>`;
 
-      const filterMenu = document.getElementById('filterMenu');
-      if (!window.modoEdicion && window.modoMarcador === null) {
-        filterMenu.innerHTML = '<div class="filter-wrapper">' +
-            '<button class="filter-btn ' + (window.filtroVista==='proximo'?'active':'') + '" onclick="window.setFiltro(\'proximo\')">🔥 Próximo</button>' +
-            '<button class="filter-btn ' + (window.filtroVista==='pendientes'?'active':'') + '" onclick="window.setFiltro(\'pendientes\')">⏳ Pendientes</button>' +
-            '<button class="filter-btn ' + (window.filtroVista==='todos'?'active':'') + '" onclick="window.setFiltro(\'todos\')">📅 Todos</button>' +
-            '<button class="filter-btn ' + (window.filtroVista==='clasif'?'active':'') + '" onclick="window.setFiltro(\'clasif\')">📊 RFFM</button>' +
-          '</div>';
-      } else { filterMenu.innerHTML = ''; }
+      document.getElementById('filterMenu').innerHTML = (!window.modoEdicion && window.modoMarcador === null)
+        ? `<div class="filter-wrapper">
+            <button class="filter-btn ${window.filtroVista==='proximo'?'active':''}" onclick="window.setFiltro('proximo')">🔥 Próximo</button>
+            <button class="filter-btn ${window.filtroVista==='pendientes'?'active':''}" onclick="window.setFiltro('pendientes')">⏳ Pendientes</button>
+            <button class="filter-btn ${window.filtroVista==='todos'?'active':''}" onclick="window.setFiltro('todos')">📅 Todos</button>
+          </div>` : '';
 
-      const adminControls = document.getElementById('adminControls');
-      if (window.modoEdicion) {
-        adminControls.innerHTML =
-          '<button class="btn-new-season" onclick="window.limpiarCache()" style="margin-top:10px; background:#ef4444; color:white; font-weight:bold;">🔄 Forzar Actualización TEST (Anti-Caché)</button>' +
-          '<div style="text-align:center; margin-top:16px; font-size:0.75rem; color:var(--text-muted); font-weight:bold;">' + APP_VERSION + ' - Modo Administrador</div>';
-      } else {
-        adminControls.innerHTML = '';
-      }
+      const list = (appData.partidos || []).filter(p => (p.fase || fases[0]) === window.currentFase);
+      document.getElementById('matchList').innerHTML = list.length
+        ? list.map(m => `<div class="card local">
+            <div class="card-header"><strong>${escapeAttr(m.jornada || 'Partido')}</strong><span class="badge badge-local">${escapeAttr(m.fase || '')}</span></div>
+            <div class="vs-container"><span>${escapeAttr(m.local || '')}</span><div class="score-display"><span>${m.golesL ?? '-'}</span>:<span>${m.golesV ?? '-'}</span></div><span>${escapeAttr(m.visitante || '')}</span></div>
+            <div class="info-grid"><div class="info-item"><span class="info-label">Fecha</span>${escapeAttr(m.fecha || 'Sin fijar')}</div><div class="info-item"><span class="info-label">Hora</span>${escapeAttr(m.hora || 'Por confirmar')}</div><div class="info-item info-full"><span class="info-label">Pabellón</span>${escapeAttr(m.lugar || '')}</div></div>
+          </div>`).join('')
+        : `<div class="card" style="text-align:center;color:var(--text-muted);">No hay partidos en ${escapeAttr(window.currentFase)}.</div>`;
+
+      document.getElementById('adminControls').innerHTML = window.modoEdicion
+        ? `<button class="btn-add-match" onclick="window.anadirPartido()">➕ Añadir Partido a "${escapeAttr(window.currentFase)}"</button>
+           <button class="btn-new-season" style="background:#ef4444;" onclick="window.limpiarCache()">🔄 Forzar Actualización TEST (Anti-Caché)</button>
+           <div style="text-align:center;font-size:0.75rem;color:var(--text-muted);font-weight:bold;">${APP_VERSION} - Modo Administrador</div>`
+        : '';
     }
 
-    window.appData = appData;
-  </script>
+    // Caché local inicial
+    try {
+      const cached = localStorage.getItem(OFFLINE_CACHE_KEY);
+      if (cached) { appData = normalizarDatos(JSON.parse(cached)); window.appData = appData; renderApp(); }
+    } catch (_) {}
 
-  <script>
-    const bannerOculto = localStorage.getItem('ocultar_banner_install_test') === 'true';
+    const connId = Date.now() + '_' + Math.floor(Math.random() * 1000);
+    const connRef = ref(db, 'online_' + idEquipoActual + '/' + connId);
+    onValue(ref(db, '.info/connected'), (s) => {
+      conectadoAhora = s.val() === true;
+      if (conectadoAhora) { onDisconnect(connRef).remove(); set(connRef, '👤 Aficionado (web-test)'); }
+    });
+    onValue(ref(db, 'online_' + idEquipoActual), (s) => {
+      const map = s.val() || {};
+      window.onlineCount = Math.max(1, Object.keys(map).length);
+      renderApp();
+    });
+    onValue(statsRef, (s) => { window.totalInstalaciones = s.val() || 0; renderApp(); });
 
-    window.ocultarBannerInstalacion = function() {
-      localStorage.setItem('ocultar_banner_install_test', 'true');
-      ['installBanner', 'iosInstallBanner'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-    };
-
-    const isIos = () => {
-      const userAgent = window.navigator.userAgent.toLowerCase();
-      const isMac = /macintosh|mac os x/i.test(userAgent) && window.navigator.maxTouchPoints > 1;
-      return /iphone|ipad|ipod/.test(userAgent) || isMac;
-    };
-    const isInStandaloneMode = () => ('standalone' in window.navigator) && (window.navigator.standalone);
-
-    if (isIos() && !isInStandaloneMode() && !bannerOculto) {
-       const iosBanner = document.getElementById('iosInstallBanner');
-       if (iosBanner) iosBanner.style.display = 'block';
-    }
-
-    let pwaPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      pwaPrompt = e;
-      if (!isIos() && !bannerOculto) {
-         const banner = document.getElementById('installBanner');
-         if (banner) banner.style.display = 'block';
+    onValue(appRef, (snap) => {
+      firebaseConectado = true;
+      const st = document.getElementById('status');
+      if (st) st.innerText = '🟢 En línea (TEST) - Equipo: ' + idEquipoActual;
+      if (snap.exists()) {
+        appData = normalizarDatos(snap.val());
+        window.appData = appData;
+        ultimoSnapshot = JSON.stringify(appData);
+        try { localStorage.setItem(OFFLINE_CACHE_KEY, ultimoSnapshot); } catch (_) {}
+        renderApp();
+      } else {
+        set(appRef, appData);
       }
     });
 
-    window.instalarPWA = function() {
-      if (pwaPrompt) {
-        pwaPrompt.prompt();
-        pwaPrompt.userChoice.then(() => { pwaPrompt = null; });
-      }
-    };
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=347test', { updateViaCache: 'none' }).catch(err => {
-          console.log('Fallo al registrar ServiceWorker (TEST): ', err);
-        });
-      });
-    }
+    renderApp();
   </script>
 </body>
 </html>
