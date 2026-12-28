@@ -1,11 +1,12 @@
 {
-  "name": "Futsal TEST (3.46)",
+  "name": "Futsal TEST (3.47)",
   "short_name": "Futsal TEST",
-  "start_url": "./test.html?equipo=alcorcon26_test",
+  "id": "./test.html?app=test",
+  "start_url": "./test.html?equipo=alcorcon26&test=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#07153b",
-  "theme_color": "#0f766e",
+  "theme_color": "#0b2265",
   "icons": [
     {
       "src": "./logo.png",
@@ -13,7 +14,7 @@
       "type": "image/png"
     },
     {
-      "src": "./logo.png",
+      "src": "./logo2.png",
       "sizes": "512x512",
       "type": "image/png"
     }
