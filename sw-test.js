@@ -1,15 +1,13 @@
-const CACHE_NAME = 'futsal-test-v348';
-const ASSETS_TEST = [
-  './test.html',
-  './manifest-test.json',
-  './logo.png'
-];
+const CACHE_NAME = 'futsal-test-v347';
+const TEST_PREFIX = 'futsal-test-';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TEST)).catch(() => {})
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(['./test.html', './manifest-test.json']).catch(() => {})
+    )
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -17,34 +15,29 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k.startsWith('futsal-test-') && k !== CACHE_NAME)
-          .map((k) => caches.delete(k))
+          .filter((key) => key.startsWith(TEST_PREFIX) && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first para HTML/manifest en TEST para pillar cambios rápido
-  if (url.pathname.endsWith('test.html') || url.pathname.endsWith('manifest-test.json')) {
+  if (url.pathname.endsWith('/test.html')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(req))
     );
-    return;
   }
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
 });
