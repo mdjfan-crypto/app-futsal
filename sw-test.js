@@ -1,4 +1,4 @@
-const CACHE_NAME = 'futsal-test-v347';
+const CACHE_NAME = 'futsal-test-v347-2';
 const TEST_PREFIX = 'futsal-test-';
 
 self.addEventListener('install', (event) => {
@@ -29,12 +29,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith('/test.html')) {
+  const isHtmlOrManifest =
+    url.pathname.endsWith('/test.html') ||
+    url.pathname.endsWith('/manifest-test.json');
+
+  if (isHtmlOrManifest) {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-store' }))
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match(req))
