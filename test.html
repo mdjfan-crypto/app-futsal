@@ -4,15 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  
-  <title>Gestión de Equipo - Futsal (3.47 TEST)</title>
-  
-  <!-- CONEXIÓN AISLADA DE LA APP TEST -->
-  <link rel="manifest" href="./manifest-test.json?v=347test">
+
+  <title>Gestión de Equipo - Futsal TEST (3.48)</title>
+
+  <link rel="manifest" href="./manifest-test.json?v=348">
   <meta name="theme-color" content="#0b2265">
   <link rel="apple-touch-icon" href="./logo.png">
-  
-  <!-- RADAR DE ERRORES GLOBAL -->
+
   <script>
     window.onerror = function(msg, url, line) {
       var st = document.getElementById('status');
@@ -26,104 +24,84 @@
   </script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
-  
+
   <style>
     :root { --primary: #f8c300; --secondary: #0b2265; --dark: #07153b; --bg: #f4f6fa; --card-bg: #ffffff; --text: #1f2937; --text-muted: #6b7280; }
-    
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     button, input, select, .tab-btn { touch-action: manipulation; }
-    
+
     body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
-    
-    header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--dark)); color: #fff; padding: 12px 14px 18px; text-align: center; border-bottom: 4px solid var(--primary); display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .header-top-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .header-top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .header-logo { max-height: 64px; margin-bottom: 4px; object-fit: contain; }
-    .logo-edit-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 6px; } 
+
+    header { position: relative; background: linear-gradient(135deg, var(--secondary), var(--dark)); color: #fff; padding: 20px 16px; text-align: center; border-bottom: 4px solid var(--primary); min-height: 80px;}
+    .header-logo { max-height: 70px; margin-bottom: 8px; object-fit: contain; }
+    .logo-edit-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; margin-top: 25px; }
     .btn-logo { background: rgba(255,255,255,0.15); border: 1px dashed rgba(255,255,255,0.4); color: white; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: bold; }
-    header h1 { font-size: clamp(1rem, 4.2vw, 1.25rem); font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 2px; line-height: 1.15; overflow-wrap: anywhere; max-width: 100%; }
-    header p { font-size: 0.82rem; opacity: 0.92; overflow-wrap: anywhere; max-width: 100%; }
-    
-    .header-edit { width: 100%; max-width: 560px; }
-    .header-edit input { width: 100%; text-align: center; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.5); color: white; border-radius: 6px; padding: 6px; margin-bottom: 6px; }
-    .header-edit input.title-input { font-size: 1.1rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-    
-    #btnLock { background: rgba(255,255,255,0.2); border: none; font-size: 1.1rem; cursor: pointer; padding: 5px 8px; border-radius: 8px; flex-shrink: 0; }
-    .version-badge { background: rgba(0,0,0,0.35); color: var(--primary); padding: 4px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: bold; letter-spacing: 0.4px; cursor: pointer; border: 1px solid rgba(248, 195, 0, 0.35); transition: all 0.2s; flex-shrink: 0; white-space: nowrap; }
-    .version-badge:active { transform: scale(0.95); background: rgba(0,0,0,0.55); }
-    
-    #onlineBadge { background: rgba(0,0,0,0.45); color: #10b981; padding: 4px 9px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; border: 1px solid #10b981; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-    
-    .install-banner { background: #10b981; color: white; text-align: center; padding: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; animation: slideDown 0.5s ease; border-bottom: 2px solid #059669; }
-    .ios-banner { background: #3b82f6; border-bottom: 2px solid #2563eb; cursor: default; font-weight: 600; line-height: 1.4; font-size: 0.85rem; }
-    .btn-dismiss-banner { margin-top: 8px; background: rgba(0,0,0,0.25); color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; cursor: pointer; }
-    @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    header h1 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+    header p { font-size: 0.85rem; opacity: 0.9; }
+
+    .header-edit input { width: 100%; text-align: center; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.5); color: white; border-radius: 6px; padding: 4px; margin-bottom: 4px; }
+    .header-edit input.title-input { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+
+    #btnLock { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.2); border: none; font-size: 1.2rem; cursor: pointer; padding: 6px; border-radius: 8px; }
+    .version-badge { position: absolute; top: 20px; right: 55px; background: rgba(0,0,0,0.3); color: var(--primary); padding: 4px 6px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; letter-spacing: 0.5px; cursor: pointer; border: 1px solid rgba(248, 195, 0, 0.3); transition: all 0.2s; }
+    .version-badge:active { transform: scale(0.95); background: rgba(0,0,0,0.5); }
+
+    #onlineBadge { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.5); color: #10b981; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; border: 1px solid #10b981; z-index: 10; white-space: nowrap; max-width: 85%; overflow: hidden; text-overflow: ellipsis; }
 
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
-    
+
     .tabs-wrapper { display: flex; overflow-x: auto; background: var(--card-bg); margin-bottom: 16px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 6px; gap: 6px; align-items: center; }
     .tabs-wrapper::-webkit-scrollbar { height: 0px; }
     .tab-btn { flex: 0 0 auto; background: transparent; border: none; padding: 10px 16px; font-weight: 700; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; border-radius: 8px; transition: all 0.2s; white-space: nowrap; }
     .tab-btn.active { background: var(--primary); color: var(--dark); }
     .tab-btn.action-tab { border: 1px dashed #9ca3af; padding: 10px 12px; }
-    .tab-btn.edit-tab { padding: 10px; font-size: 1rem; }
-    
+
     .filter-wrapper { background: #e5e7eb; padding: 4px; border-radius: 10px; margin-bottom: 16px; display: flex; gap: 4px; }
     .filter-btn { flex: 1; background: transparent; border: none; padding: 8px 4px; font-weight: 700; font-size: 0.85rem; color: #4b5563; cursor: pointer; border-radius: 6px; transition: all 0.2s; }
     .filter-btn.active { background: #ffffff; color: var(--dark); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    
+
     .card { background: var(--card-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--secondary); position: relative; transition: all 0.5s ease; }
     .card.local { border-left-color: var(--primary); }
-    
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
-    .badge-local { background: #fef3c7; color: #92400e; }
-    .badge-visitante { background: #e0e7ff; color: #3730a3; }
-    
-    .jornada-edit { width: 120px; padding: 4px 6px; font-size: 0.8rem; font-weight: bold; border: 1px solid #d1d5db; border-radius: 4px; }
-    
+
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
     .vs-container { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; font-weight: 700; font-size: 0.95rem; }
-    .team { flex: 1; overflow-wrap: anywhere; }
+    .team { flex: 1; }
     .team.home { text-align: left; }
     .team.away { text-align: right; }
-    .team-input { width: 100%; font-weight: bold; font-size: 0.9rem; padding: 6px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center; }
-    
-    .score-display { display: flex; align-items: center; gap: 6px; font-size: 1.2rem; background: #f3f4f6; padding: 4px 10px; border-radius: 8px; }
-    .score-tap-btn { background: #ffffff; border: 1px solid #d1d5db; border-radius: 6px; min-width: 34px; height: 34px; font-size: 1.1rem; font-weight: 900; color: var(--dark); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .score-tap-btn.editable:active { transform: scale(0.94); background: var(--primary); }
-    .score-sub-btn { background: #e5e7eb; color: #374151; border: none; font-weight: 800; font-size: 0.78rem; border-radius: 6px; padding: 0 7px; height: 34px; cursor: pointer; }
-    .score-inputs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
-    .score-inputs input { width: 38px; height: 34px; text-align: center; font-weight: bold; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 6px; }
-    .btn-goal { background: var(--primary); color: var(--dark); border: none; font-weight: 900; font-size: 0.9rem; border-radius: 6px; padding: 0 10px; height: 34px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+    .team-input { width: 100%; font-weight: bold; font-size: 0.9rem; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center; }
+
+    .score-display { display: flex; gap: 8px; font-size: 1.2rem; background: #f3f4f6; padding: 4px 12px; border-radius: 6px; }
+    .score-tap-zone { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; padding: 2px 6px; border-radius: 6px; user-select: none; }
+    .score-tap-zone.editable-tap { cursor: pointer; background: #fef3c7; color: var(--dark); border: 1px dashed #f59e0b; }
+    .score-tap-zone.editable-tap:active { transform: scale(0.94); }
+
+    .score-inputs { display: flex; align-items: center; gap: 4px; }
+    .btn-goal { background: var(--primary); color: var(--dark); border: none; font-weight: 900; font-size: 1rem; border-radius: 6px; padding: 0 8px; height: 34px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
     .btn-goal:active { transform: scale(0.95); }
-    .btn-goal-sub { background: #e5e7eb; color: #374151; border: none; font-weight: bold; font-size: 0.85rem; border-radius: 6px; padding: 0 7px; height: 34px; cursor: pointer; }
-    
-    /* 5 FALTAS - BOMBILLITAS CLICABLES */
-    .fouls-box { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 12px 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; align-items: center; }
-    .fouls-team { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .btn-goal-sub { background: #e5e7eb; color: #374151; border: none; font-weight: bold; font-size: 0.9rem; border-radius: 6px; padding: 0 6px; height: 34px; cursor: pointer; }
+
+    /* FALTAS - CIRCULITOS DE COLOR (3.48) */
+    .fouls-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin: 10px 0; }
+    .fouls-team { display: flex; flex-direction: column; gap: 6px; }
     .fouls-team.away { align-items: flex-end; }
-    .fouls-title { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
-    .fouls-bulbs { display: flex; gap: 4px; align-items: center; background: transparent; border: none; padding: 2px 0; }
-    .fouls-bulbs.editable { cursor: pointer; }
-    .foul-bulb { width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #e5e7eb; display: inline-flex; align-items: center; justify-content: center; font-size: 0.62rem; transition: all 0.2s; }
-    .foul-bulb.on { background: #f59e0b; border-color: #d97706; box-shadow: 0 0 6px rgba(245, 158, 11, 0.7); }
-    .foul-bulb.on.fifth { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 8px rgba(239, 68, 68, 0.9); animation: blink 1.1s infinite; }
-    .fouls-controls { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
-    .btn-foul-sub { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; border-radius: 6px; padding: 3px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
-    
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: 0.85rem; }
-    .info-full { grid-column: span 2; }
-    .info-item { background: #f9fafb; padding: 8px; border-radius: 6px; border: 1px solid #f3f4f6; }
-    .info-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 2px; }
-    
-    label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-    input[type="text"], input[type="time"], input[type="date"] { width: 100%; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; margin-top: 2px; }
-    
-    .foto-container { margin-top: 12px; width: 100%; text-align: center; background:#f9fafb; border:1px dashed #d1d5db; padding:6px; border-radius:8px;}
-    .foto-img { width: 100%; border-radius: 6px; object-fit: cover; max-height: 250px; display: block; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: transform 0.2s; }
-    .foto-img:active { transform: scale(0.98); }
-    .btn-delete-item { background: #fee2e2; color: #991b1b; border: none; padding: 8px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    
+    .fouls-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .fouls-dots { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .fouls-dots.editable-tap { cursor: pointer; padding: 2px; border-radius: 999px; }
+    .fouls-dots.editable-tap:active { transform: scale(0.97); }
+    .foul-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #cbd5e1; background: #e5e7eb; transition: transform 0.15s ease, background-color 0.15s ease; }
+    .foul-dot.active-yellow { background: #f59e0b; border-color: #d97706; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
+    .foul-dot.active-red { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3); }
+    .fouls-dp-badge { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 999px; padding: 1px 6px; font-size: 0.68rem; font-weight: 900; }
+    .fouls-controls { display: flex; gap: 4px; align-items: center; }
+    .btn-foul { background: #e5e7eb; color: #1f2937; border: none; border-radius: 5px; padding: 3px 7px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+    .btn-foul.add { background: #fef3c7; color: #92400e; }
+
+    input[type="text"] { width: 100%; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; margin-top: 2px; }
+
+    .btn-delete-item { background: #fee2e2; color: #991b1b; border: none; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+
     #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; overflow: auto; text-align: center; }
     #lightbox img { margin-top: 70px; margin-bottom: 50px; max-width: 100%; height: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
     .lightbox-close { position: fixed; top: 15px; right: 15px; background: #ef4444; color: white; border: none; font-weight: bold; font-size: 0.9rem; padding: 8px 16px; border-radius: 999px; z-index: 10000; box-shadow: 0 4px 6px rgba(0,0,0,0.3); cursor: pointer;}
@@ -132,7 +110,6 @@
     #aviso-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
     .aviso-content { background: white; border-radius: 12px; padding: 24px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-top: 6px solid #10b981; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     .aviso-content h2 { color: var(--dark); font-weight: 900; margin-bottom: 10px; font-size: 1.4rem; }
-    .aviso-content p { color: #4b5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
     .btn-aviso-close { background: #10b981; color: white; border: none; padding: 14px 24px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
     @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
@@ -140,21 +117,12 @@
     .btn-action { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; color: white; border: none; border-radius: 8px; padding: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; min-width:100px; }
     .btn-wa { background-color: #25d366; }
     .btn-img { background-color: #3b82f6; }
-    
+
     .btn-add-match { width: 100%; background: #10b981; color: white; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
     .btn-new-season { width: 100%; padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: bold; cursor: pointer; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: white; }
-    
+
     #status { text-align: center; font-size: 0.85rem; margin-top: 15px; color: var(--text-muted); padding: 0 12px; }
     .btn-retry { margin-left: 8px; background: #0b2265; color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
-
-    @keyframes blink { 50% { opacity: 0.3; } }
-    .blink { animation: blink 1.2s infinite; }
-    .live-badge { background-color: #fee2e2; color: #dc2626; padding: 6px; border-radius: 8px; text-align: center; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; border: 1px solid #fecaca; }
-    .live-badge.paused { background-color: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
-    .live-badge.final { background-color: #d1fae5; color: #047857; border-color: #a7f3d0; }
-    .live-badge.descanso { background-color: #fef3c7; color: #b45309; border-color: #fde68a; }
-    
-    .next-match-banner { background:#10b981; color:white; font-size:0.75rem; font-weight:bold; text-align:center; padding:5px; border-radius:8px 8px 0 0; margin:-16px -16px 12px -16px; text-transform:uppercase; letter-spacing:1px; }
 
     .timer-admin-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
     .timer-admin-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
@@ -166,6 +134,14 @@
     .log-list { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
     .log-item { display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px; border-radius:6px; border:1px solid #f3f4f6; }
     .log-time { font-weight:900; color:var(--primary); margin-right:4px; font-variant-numeric:tabular-nums; }
+
+    /* REGLAS CLAVE PARA APRENDER */
+    .rules-card { background: var(--card-bg); border-radius: 12px; padding: 14px 16px; margin-top: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--secondary); }
+    .rules-toggle { width: 100%; background: none; border: none; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.95rem; color: var(--dark); cursor: pointer; padding: 2px 0; }
+    .rules-body { margin-top: 12px; display: none; flex-direction: column; gap: 10px; font-size: 0.86rem; line-height: 1.45; }
+    .rules-body.open { display: flex; }
+    .rule-item { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+    .rule-item strong { color: var(--secondary); display: block; margin-bottom: 3px; }
   </style>
 </head>
 <body>
@@ -185,24 +161,42 @@
 
   <header id="mainHeader"></header>
 
-  <div id="installBanner" class="install-banner" onclick="window.instalarPWA()">
-    <div>📲 Toca aquí para INSTALAR LA APP (TEST) en tu móvil</div>
-    <button class="btn-dismiss-banner" onclick="event.stopPropagation(); window.ocultarBannerInstalacion();">✖ No volver a mostrar</button>
-  </div>
+  <div id="status">Conectando con Firebase (TEST)... Espera por favor.</div>
 
-  <div id="iosInstallBanner" class="install-banner ios-banner">
-    <div>🍎 <b>Para instalar la App (TEST) en iPhone/iPad:</b><br>
-    Toca el botón de Compartir (cuadrado con flecha) abajo en Safari y elige <b>"Añadir a la pantalla de inicio"</b>.</div>
-    <button class="btn-dismiss-banner" onclick="window.ocultarBannerInstalacion();">✖ No volver a mostrar</button>
-  </div>
-  
-  <div id="status">Conectando con Firebase TEST... Espera por favor.</div>
-  
   <div class="container">
     <div id="tabsMenu"></div>
     <div id="filterMenu"></div>
     <div id="matchList"></div>
     <div id="adminControls"></div>
+
+    <section class="rules-card" aria-label="Reglas básicas de fútbol sala">
+      <button type="button" class="rules-toggle" onclick="window.toggleReglas()">
+        <span>📘 Reglas clave para aprender (Faltas, Cesión, 4s)</span>
+        <span id="rulesChevron">▼</span>
+      </button>
+      <div id="rulesBody" class="rules-body">
+        <div class="rule-item">
+          <strong>🟨 Faltas acumuladas y doble penalti</strong>
+          Hasta 5 faltas por parte con barrera; desde la 6.ª, libre directo sin barrera desde 10 m (si es dentro del área, penalti de 6 m). Se reinician en la 2.ª parte y continúan en prórroga.
+        </div>
+        <div class="rule-item">
+          <strong>🧤 Cesión y doble toque del portero</strong>
+          Pase de compañero controlado por el portero o segundo toque en su campo sin rival mediante: libre indirecto (no es falta acumulada).
+        </div>
+        <div class="rule-item">
+          <strong>⏱️ Cuenta de 4 segundos</strong>
+          Visible en saques de banda, esquina, meta, tiros libres y control del portero en su mitad; si se agota, pasa al rival o libre indirecto.
+        </div>
+        <div class="rule-item">
+          <strong>👟 Saques y sin fuera de juego</strong>
+          No hay fuera de juego. Banda y esquina con el pie (sin gol directo en banda). En saque de meta no vale gol directo cruzando todo el campo.
+        </div>
+        <div class="rule-item">
+          <strong>🟥 Expulsiones</strong>
+          Quien ve roja no puede seguir ni quedarse en el banquillo; el equipo queda en inferioridad según el reglamento de la competición.
+        </div>
+      </div>
+    </section>
   </div>
 
   <script type="module">
@@ -210,7 +204,7 @@
     import { getDatabase, ref, onValue, set, onDisconnect, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCltxh4O6J6OAjGaW-YVApDCv2sRaw98Hs", 
+      apiKey: "AIzaSyCltxh4O6J6OAjGaW-YVApDCv2sRaw98Hs",
       authDomain: "app-futsal-da9ce.firebaseapp.com",
       databaseURL: "https://app-futsal-da9ce-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "app-futsal-da9ce",
@@ -221,104 +215,52 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    
+
     const urlParams = new URLSearchParams(window.location.search);
     const equipoURL = urlParams.get('equipo');
     const idEquipoActual = equipoURL ? equipoURL : 'alcorcon26_test';
-    const OFFLINE_CACHE_KEY = 'cache_futsal_test_' + idEquipoActual;
-    
-    const appRef = ref(db, 'datos_' + idEquipoActual); 
-    const statsRef = ref(db, 'stats_' + idEquipoActual + '/instalaciones'); 
-    
+    const OFFLINE_CACHE_KEY = 'cache_futsal_test_v348_' + idEquipoActual;
+
+    const appRef = ref(db, 'datos_' + idEquipoActual);
+    const statsRef = ref(db, 'stats_' + idEquipoActual + '/instalaciones');
+
     let appData = { config: {}, partidos: [] };
     let ultimoSnapshot = null;
     let firebaseConectado = false;
     let conectadoAhora = false;
     let cacheCargada = false;
-    
+
     window.modoEdicion = false;
-    window.modoMarcador = null; 
+    window.modoMarcador = null;
     window.currentFase = "1ª Fase";
-    window.filtroVista = "proximo"; 
-    window.initialLoadDone = false; 
-    
-    window.onlineCount = 1; 
+    window.filtroVista = "proximo";
+    window.initialLoadDone = false;
+
+    window.onlineCount = 1;
     window.countApp = 0;
     window.countWeb = 0;
     window.totalInstalaciones = 0;
-    window.onlineUsersMap = {}; 
-    window.currentAvisoMatchId = null;
+    window.onlineUsersMap = {};
 
     const CLAVE_SECRETA = "padresfsf";
     const esApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const tipoConexion = esApp ? 'app' : 'web';
-
-    const datosIniciales = {
-      config: { 
-         equipo: "NUEVO EQUIPO (TEST)", 
-         categoria: "Categoría y Temporada • v. 3.47 TEST", 
-         fases: ["1ª Fase"], 
-         logo: "", 
-         plantilla: [],
-         mostrarDorsales: false, 
-         horasAviso: 24,
-         maxAvisos: 2,
-         recordatorioPartido: true,
-         recordatorioConfirmacion: true,
-         delegadoWA: false,
-         mensajeAnimo: "¡Vamos chicas! 💛",
-         telegramToken: "",
-         telegramChatId: "",
-         mensajesRapidos: [
-            "🧤 ¡Paradón de nuestra portera!",
-            "🥅 ¡Uy! ¡Tiro al palo!",
-            "🔥 ¡Ocasión clarísima!",
-            "⏱️ Tiempo muerto Local",
-            "⏱️ Tiempo muerto Visitante",
-            "🟨 Tarjeta Amarilla",
-            "🟥 Tarjeta Roja",
-            "⚠️ 5 Faltas acumuladas"
-         ]
-      },
-      partidos: [{ id: Date.now(), fase: "1ª Fase", jornada: "Jornada 1", fecha: "", hora: "", horaPresentacion: "", local: "NUEVO EQUIPO", visitante: "RIVAL", lugar: "Pendiente confirmar", linkMapa: "", mostrarMaps: true, mostrarWaze: true, golesL: "", golesV: "", faltasL: 0, faltasV: 0, goleadoresL: "", goleadoresV: "", foto: "", fotoActa: "", estadoPeriodo: "", timerActivo: false, tiempoAcumulado: 0, horaReal: "", horaFinReal: "", duracionParte: 25, duracionDescanso: 10, eventos: [], pinMarcador: "", oculto: false, convocatoriaActiva: false, asistencia: {}, motivos: {}, nivelRival: "Desconocido" }]
-    };
-
-    if (idEquipoActual === 'alcorcon26_test' || idEquipoActual === 'alcorcon26') {
-      datosIniciales.config = { 
-        equipo: "AD ALCORCÓN FSF 'B' [TEST]", 
-        categoria: "Infantil Femenino Sala • v. 3.47 TEST", 
-        fases: ["1ª Fase"],
-        logo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/58/AD_Alcorcon_logo.svg/200px-AD_Alcorcon_logo.svg.png",
-        plantilla: [],
-        mostrarDorsales: false,
-        horasAviso: 24,
-        maxAvisos: 2,
-        recordatorioPartido: true,
-        recordatorioConfirmacion: true,
-        delegadoWA: false,
-        mensajeAnimo: "¡Vamos chicas! 💛",
-        telegramToken: "",
-        telegramChatId: "",
-        mensajesRapidos: datosIniciales.config.mensajesRapidos
-      };
-      datosIniciales.partidos = [{ id: Date.now(), fase: "1ª Fase", jornada: "Jornada 1", fecha: "2026-09-27", hora: "", horaPresentacion: "", local: "AD ALCORCÓN FSF 'B'", visitante: "C.D. FUTSI ATL. NAVALCARNERO 'B'", lugar: "Pendiente confirmar", linkMapa: "", mostrarMaps: true, mostrarWaze: true, golesL: "", golesV: "", faltasL: 0, faltasV: 0, goleadoresL: "", goleadoresV: "", foto: "", fotoActa: "", eventos: [], pinMarcador: "", oculto: false, duracionParte: 25, duracionDescanso: 10, convocatoriaActiva: false, asistencia: {}, motivos: {}, nivelRival: "Desconocido" }];
-    }
 
     setTimeout(function() {
       if (!firebaseConectado) {
          var statusEl = document.getElementById('status');
          if (statusEl) {
             statusEl.innerHTML = cacheCargada
-               ? '<span style="color:#d97706; font-weight:bold;">🟠 Sin conexión TEST (viendo datos guardados)</span><button class="btn-retry" onclick="window.location.reload()">🔄 Reintentar</button>'
-               : '<span style="color:#d97706; font-weight:bold;">⚠️ Firebase TEST no responde.</span><button class="btn-retry" onclick="window.location.reload()">🔄 Reintentar</button>';
+              ? '<span style="color:#d97706; font-weight:bold;">🟠 Sin conexión (viendo datos guardados TEST)</span><button class="btn-retry" onclick="window.location.reload()">🔄 Reintentar</button>'
+              : '<span style="color:#d97706; font-weight:bold;">⚠️ Firebase no responde. Comprueba tu cobertura.</span><button class="btn-retry" onclick="window.location.reload()">🔄 Reintentar</button>';
          }
       }
     }, 6000);
 
     window.safeArray = function(data) {
         if (!data) return [];
-        if (Array.isArray(data)) return data.filter(item => item !== null && item !== undefined);
-        if (typeof data === 'object') return Object.keys(data).map(k => data[k]).filter(item => item !== null && item !== undefined);
+        if (Array.isArray(data)) return data.filter(x => x !== null && x !== undefined);
+        if (typeof data === 'object') return Object.keys(data).map(k => data[k]).filter(x => x !== null && x !== undefined);
         return [data];
     };
 
@@ -342,58 +284,119 @@
         catch (e) { console.warn("No se pudo guardar caché offline:", e); }
     }
 
+    const datosIniciales = {
+      config: {
+         equipo: "AD ALCORCÓN FSF 'B' [TEST]",
+         categoria: "Entorno de Pruebas • v. 3.48 TEST",
+         fases: ["1ª Fase"],
+         logo: "",
+         plantilla: [],
+         mostrarDorsales: false,
+         mensajeAnimo: "¡Vamos chicas! 💛",
+         telegramToken: "",
+         telegramChatId: "",
+         mensajesRapidos: [
+            "🧤 ¡Paradón de nuestra portera!",
+            "🥅 ¡Uy! ¡Tiro al palo!",
+            "🔥 ¡Ocasión clarísima!",
+            "⏱️ Tiempo muerto Local",
+            "⏱️ Tiempo muerto Visitante",
+            "🟨 Tarjeta Amarilla",
+            "🟥 Tarjeta Roja",
+            "⚠️ 5 Faltas acumuladas"
+         ]
+      },
+      partidos: [{
+        id: Date.now(), fase: "1ª Fase", jornada: "Jornada 1", fecha: "", hora: "", horaPresentacion: "",
+        local: "AD ALCORCÓN FSF 'B' [TEST]", visitante: "RIVAL PRUEBA", lugar: "Pendiente confirmar",
+        linkMapa: "", mostrarMaps: true, mostrarWaze: true, golesL: "", golesV: "",
+        faltasL: 0, faltasV: 0, goleadoresL: "", goleadoresV: "", foto: "", fotoActa: "",
+        estadoPeriodo: "", timerActivo: false, tiempoAcumulado: 0, horaReal: "", horaFinReal: "",
+        duracionParte: 25, duracionDescanso: 10, eventos: [], pinMarcador: "", oculto: false
+      }]
+    };
+
     function normalizarDatos(data) {
         if (!data.config || typeof data.config !== 'object') data.config = Object.assign({}, datosIniciales.config);
-        if (typeof data.config.categoria === 'string') {
-            data.config.categoria = data.config.categoria.replace(/3\.46/g, '3.47');
-        }
-        if (!data.config.categoria) data.config.categoria = "Entorno de Pruebas • v. 3.47 TEST";
-        if (!data.config.mensajeAnimo) data.config.mensajeAnimo = "¡Vamos chicas! 💛";
-        if (!data.config.telegramToken) data.config.telegramToken = "";
-        if (!data.config.telegramChatId) data.config.telegramChatId = "";
-        if (!data.config.plantilla) data.config.plantilla = [];
         data.config.fases = window.safeArray(data.config.fases);
         if (data.config.fases.length === 0) data.config.fases = ["1ª Fase"];
+        data.config.mensajesRapidos = window.safeArray(data.config.mensajesRapidos);
+        if (data.config.mensajesRapidos.length === 0) data.config.mensajesRapidos = datosIniciales.config.mensajesRapidos;
         data.partidos = window.safeArray(data.partidos);
-        data.partidos.forEach((p, idx) => { 
-           if(!p.id) p.id = Date.now() + idx; 
-           if(!p.fase) p.fase = "1ª Fase"; 
+        data.partidos.forEach((p, idx) => {
+           if (!p.id) p.id = Date.now() + idx;
+           if (!p.fase) p.fase = "1ª Fase";
            p.eventos = window.safeArray(p.eventos);
-           if(p.golesL === undefined) p.golesL = "";
-           if(p.golesV === undefined) p.golesV = "";
-           if(p.faltasL === undefined) p.faltasL = 0;
-           if(p.faltasV === undefined) p.faltasV = 0;
-           if(p.duracionParte === undefined) p.duracionParte = 25;
-           if(p.duracionDescanso === undefined) p.duracionDescanso = 10;
+           if (p.golesL === undefined) p.golesL = "";
+           if (p.golesV === undefined) p.golesV = "";
+           p.faltasL = Math.max(0, parseInt(p.faltasL) || 0);
+           p.faltasV = Math.max(0, parseInt(p.faltasV) || 0);
+           if (p.duracionParte === undefined) p.duracionParte = 25;
+           if (p.duracionDescanso === undefined) p.duracionDescanso = 10;
         });
         return data;
     }
 
-    window.limpiarCache = function() {
-        if(confirm("¿Forzar actualización de la App TEST?")) {
-            localStorage.removeItem(OFFLINE_CACHE_KEY);
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
-            }
-            if ('caches' in window) {
-                caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).then(() => {
-                    window.location.href = window.location.pathname + '?reload=' + Date.now();
-                });
-            } else {
-                window.location.href = window.location.pathname + '?reload=' + Date.now();
-            }
+    // FALTAS: 1-4 amarillo, 5 rojo, 6+ badge DP +N
+    window.renderFaltasDots = function(faltas) {
+        let count = Math.max(0, parseInt(faltas) || 0);
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+            let cls = 'foul-dot';
+            if (i <= count) cls += (count >= 5) ? ' active-red' : ' active-yellow';
+            html += '<span class="' + cls + '"></span>';
         }
+        if (count >= 6) {
+            html += '<span class="fouls-dp-badge">DP +' + (count - 5) + '</span>';
+        }
+        return html;
     };
 
-    window.abrirFoto = function(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').style.display = 'block'; };
-    window.cerrarFoto = function() { document.getElementById('lightbox').style.display = 'none'; };
+    window.cambiarFaltas = function(index, lado, delta) {
+        let m = appData.partidos[index];
+        if (!m) return;
+        let campo = lado === 'L' ? 'faltasL' : 'faltasV';
+        let nomEquipo = lado === 'L' ? (m.local || 'Local') : (m.visitante || 'Visitante');
+        let actual = parseInt(m[campo]) || 0;
+        let nuevo = Math.max(0, actual + delta);
+        if (nuevo === actual) return;
+        m[campo] = nuevo;
+
+        if (delta > 0) {
+            if (nuevo === 5) {
+                window.agregarEventoRegistro(index, "⚠️ 5ª falta de " + nomEquipo + " (última sin doble penalti; la 6ª ya es doble penalti)");
+            } else if (nuevo >= 6) {
+                window.agregarEventoRegistro(index, "🚨 DOBLE PENALTI a favor del rival (" + nuevo + "ª falta de " + nomEquipo + ")");
+            } else {
+                window.agregarEventoRegistro(index, "🟨 Falta " + nomEquipo + " (" + nuevo + "/5)");
+            }
+        }
+        guardarDatos();
+    };
+
+    window.resetFaltas = function(index) {
+        let m = appData.partidos[index];
+        if (!m || !confirm("¿Reiniciar las faltas de ambos equipos a 0/5?")) return;
+        m.faltasL = 0;
+        m.faltasV = 0;
+        window.agregarEventoRegistro(index, "🔄 Faltas reiniciadas a 0/5");
+        guardarDatos();
+    };
+
+    window.toggleReglas = function() {
+      const body = document.getElementById('rulesBody');
+      const chev = document.getElementById('rulesChevron');
+      if (!body) return;
+      const isOpen = body.classList.toggle('open');
+      if (chev) chev.textContent = isOpen ? '▲' : '▼';
+    };
 
     const connectedRef = ref(db, '.info/connected');
     const myConnId = Date.now() + '_' + Math.floor(Math.random()*1000);
     const myConnectionsRef = ref(db, 'online_' + idEquipoActual + '/' + myConnId);
-    
+
     window.updateOnlineIdentity = function() {
-        let identity = window.modoEdicion ? "👑 Admin TEST" : (window.modoMarcador !== null ? "📝 Delegado TEST" : "👤 Aficionado TEST (" + tipoConexion + ")");
+        let identity = window.modoEdicion ? "👑 Administrador" : (window.modoMarcador !== null ? "📝 Delegado" : "👤 Aficionado (" + tipoConexion + ")");
         set(myConnectionsRef, identity);
     };
 
@@ -408,12 +411,12 @@
     onValue(ref(db, 'online_' + idEquipoActual), (snap) => {
        window.countApp = 0; window.countWeb = 0;
        window.onlineUsersMap = snap.val() || {};
-       for(let key in window.onlineUsersMap) {
-           let val = String(window.onlineUsersMap[key]).toLowerCase();
-           if(val.indexOf('app') !== -1) window.countApp++; else window.countWeb++;
-       }
+       Object.values(window.onlineUsersMap).forEach(v => {
+         if (String(v).toLowerCase().indexOf('app') !== -1) window.countApp++;
+         else window.countWeb++;
+       });
        window.onlineCount = Object.keys(window.onlineUsersMap).length;
-       if (firebaseConectado || cacheCargada) renderApp(); 
+       if (firebaseConectado || cacheCargada) renderApp();
     });
 
     onValue(statsRef, (snap) => {
@@ -421,36 +424,10 @@
        if (firebaseConectado || cacheCargada) renderApp();
     });
 
-    if (esApp && !localStorage.getItem('app_instalada_registrada_test')) {
-        localStorage.setItem('app_instalada_registrada_test', 'true');
-        runTransaction(statsRef, (currentData) => (currentData || 0) + 1);
+    if (esApp && !localStorage.getItem('app_test_instalada_registrada')) {
+        localStorage.setItem('app_test_instalada_registrada', 'true');
+        runTransaction(statsRef, (d) => (d || 0) + 1);
     }
-
-    window.formatearFecha = function(fechaOriginal) {
-      if (!fechaOriginal) return '';
-      const partes = String(fechaOriginal).split('-');
-      return partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : fechaOriginal;
-    };
-
-    window.toggleEdicion = function() {
-      if (!window.modoEdicion && window.modoMarcador === null) {
-        let pass = prompt("Contraseña de administrador o PIN de delegado (TEST):");
-        if (pass === CLAVE_SECRETA) { 
-           window.modoEdicion = true; window.modoMarcador = null;
-           window.updateOnlineIdentity(); renderApp(); 
-        } else if (pass !== null && pass.trim() !== "") {
-           let idx = appData.partidos.findIndex(p => p.pinMarcador && p.pinMarcador === pass.trim());
-           if (idx !== -1) {
-              window.modoMarcador = idx; window.modoEdicion = false;
-              window.currentFase = appData.partidos[idx].fase || "1ª Fase";
-              window.updateOnlineIdentity(); renderApp();
-           } else { alert("Contraseña o PIN incorrecto."); }
-        }
-      } else {
-        window.modoEdicion = false; window.modoMarcador = null;
-        window.updateOnlineIdentity(); renderApp();
-      }
-    };
 
     try {
         const cachedStr = localStorage.getItem(OFFLINE_CACHE_KEY);
@@ -458,423 +435,309 @@
             appData = normalizarDatos(JSON.parse(cachedStr));
             window.currentFase = appData.config.fases[0] || "1ª Fase";
             cacheCargada = true;
-            document.getElementById('status').innerText = '🟠 Cargando datos TEST guardados... conectando con Firebase';
+            document.getElementById('status').innerText = '🟠 Cargando datos guardados (TEST)... conectando con Firebase';
             renderApp();
         }
     } catch (e) {}
 
     onValue(appRef, (snapshot) => {
-      try {
-          firebaseConectado = true;
-          const data = snapshot.val();
-          document.getElementById('status').innerText = '🟢 En línea (TEST) - Nodo: datos_' + idEquipoActual;
-          if (data) {
-            appData = normalizarDatos(data);
-            ultimoSnapshot = JSON.stringify(appData);
-            guardarCacheOffline(appData);
-            if (!window.currentFase || appData.config.fases.indexOf(window.currentFase) === -1) {
-               window.currentFase = appData.config.fases[0] || "1ª Fase";
-            }
-            renderApp();
-          } else { 
-            set(appRef, datosIniciales); 
-          }
-      } catch (err) {
-          document.getElementById('status').innerHTML = '<span style="color:red; font-weight:bold;">❌ ERROR INTERNO: ' + err.message + '</span>';
+      firebaseConectado = true;
+      const data = snapshot.val();
+      document.getElementById('status').innerText = '🟢 En línea (TEST) - Nodo: datos_' + idEquipoActual;
+      if (data) {
+        appData = normalizarDatos(data);
+        ultimoSnapshot = JSON.stringify(appData);
+        guardarCacheOffline(appData);
+        renderApp();
+      } else {
+        set(appRef, datosIniciales);
       }
     });
 
-    function guardarDatos() { 
+    function guardarDatos() {
         if (!firebaseConectado || !conectadoAhora) {
             if (ultimoSnapshot) { appData = JSON.parse(ultimoSnapshot); renderApp(); }
-            alert("⏳ Sin conexión con Firebase TEST. El cambio no se ha guardado.");
+            alert("⏳ Sin conexión con Firebase. El cambio no se ha guardado.");
             return;
         }
         guardarCacheOffline(appData);
-        set(appRef, appData); 
+        set(appRef, appData);
     }
-    window.actualizarConfig = function(campo, valor) { appData.config[campo] = valor; guardarDatos(); };
-    window.actualizarDato = function(index, campo, valor) { 
-      let m = appData.partidos[index];
-      if (!m || String(m[campo] ?? "") === String(valor)) return;
-      m[campo] = valor;
-      guardarDatos();
+
+    window.formatearFecha = function(f) {
+      if (!f) return '';
+      const p = String(f).split('-');
+      return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : f;
     };
 
-    window.agregarEventoRegistro = function(index, texto, guardarHoraLocal = false) {
-      let m = appData.partidos[index];
-      if (!m.eventos) m.eventos = [];
-      let minTxt = "-";
-      let periodoActual = m.estadoPeriodo || "Previo";
-      let horaActual = guardarHoraLocal ? new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : null;
-      if (m.estadoPeriodo === '1ª Parte' || m.estadoPeriodo === '2ª Parte' || m.estadoPeriodo === 'Descanso') {
-         let totalSecs = m.tiempoAcumulado || 0;
-         if (m.timerActivo) {
-            let diff = Math.floor((Date.now() - (m.timerInicio || Date.now())) / 1000);
-            totalSecs = m.estadoPeriodo === 'Descanso' ? Math.max(0, totalSecs - diff) : totalSecs + diff;
-         }
-         let mins = Math.floor(totalSecs / 60);
-         let secs = totalSecs % 60;
-         minTxt = mins.toString().padStart(2, '0') + ':' + secs.toString().padStart(2, '0');
-      } else if (m.estadoPeriodo === 'Final' || m.estadoPeriodo === 'Aplazado' || m.estadoPeriodo === 'Suspendido') {
-         minTxt = m.estadoPeriodo;
+    window.toggleEdicion = function() {
+      if (!window.modoEdicion && window.modoMarcador === null) {
+        let pass = prompt("Contraseña de administrador o PIN de delegado:");
+        if (pass === CLAVE_SECRETA) {
+          window.modoEdicion = true; window.modoMarcador = null;
+        } else if (pass && pass.trim() !== "") {
+          let idx = appData.partidos.findIndex(p => p.pinMarcador && p.pinMarcador === pass.trim());
+          if (idx !== -1) { window.modoMarcador = idx; window.modoEdicion = false; }
+          else { alert("Contraseña o PIN incorrecto."); return; }
+        } else return;
+      } else {
+        window.modoEdicion = false; window.modoMarcador = null;
       }
-      let newId = Date.now() + Math.floor(Math.random()*1000);
-      m.eventos.unshift({ id: newId, texto, min: minTxt, periodo: periodoActual, hora: horaActual });
-      return newId;
+      window.updateOnlineIdentity();
+      renderApp();
     };
 
-    window.sumarFalta = function(index, equipo) {
-      let m = appData.partidos[index];
-      if (!m) return;
-      let nomEquipo = equipo === 'L' ? (m.local || 'Local') : (m.visitante || 'Visitante');
-      let actual = equipo === 'L' ? (parseInt(m.faltasL) || 0) : (parseInt(m.faltasV) || 0);
-      if (actual >= 5) { alert("⚠️ Ya están marcadas las 5 faltas acumuladas de " + nomEquipo + "."); return; }
-      let dorsalOpcional = prompt("🟨 Falta de " + nomEquipo + " (dorsal o nombre opcional; deja vacío o cancela para sumar sin dorsal):");
-      let detalle = (dorsalOpcional && dorsalOpcional.trim() !== "") ? " (#" + dorsalOpcional.trim().replace(/^#/, '') + ")" : "";
-      let nueva = Math.min(5, actual + 1);
-      if (equipo === 'L') m.faltasL = nueva; else m.faltasV = nueva;
-      let aviso5 = nueva === 5 ? " — 🚨 ¡5ª FALTA ACUMULADA!" : "";
-      window.agregarEventoRegistro(index, "🟨 Falta " + nomEquipo + detalle + " (" + nueva + "/5)" + aviso5, true);
-      guardarDatos();
+    window.actualizarConfig = function(c, v) { appData.config[c] = v; guardarDatos(); };
+    window.actualizarDato = function(i, c, v) {
+      let m = appData.partidos[i];
+      if (!m || String(m[c] ?? '') === String(v)) return;
+      m[c] = v; guardarDatos();
     };
-
-    window.restarFalta = function(index, equipo) {
-      let m = appData.partidos[index];
-      if (!m) return;
-      let actual = equipo === 'L' ? (parseInt(m.faltasL) || 0) : (parseInt(m.faltasV) || 0);
-      if (actual <= 0) return;
-      let nomEquipo = equipo === 'L' ? (m.local || 'Local') : (m.visitante || 'Visitante');
-      let nueva = actual - 1;
-      if (equipo === 'L') m.faltasL = nueva; else m.faltasV = nueva;
-      window.agregarEventoRegistro(index, "↩️ Falta anulada (" + nomEquipo + " → " + nueva + "/5)", true);
-      guardarDatos();
-    };
-
-    window.resetFaltas = function(index) {
-      let m = appData.partidos[index];
-      if (!m || !confirm("🔄 ¿Poner las faltas de ambos equipos a 0/5?")) return;
-      m.faltasL = 0; m.faltasV = 0;
-      window.agregarEventoRegistro(index, "🔄 Faltas reiniciadas a 0/5", true);
-      guardarDatos();
-    };
-
-    function renderBombillasFaltas(faltas, editable, index, equipo) {
-      let n = Math.max(0, Math.min(5, parseInt(faltas) || 0));
-      let tag = editable ? 'button' : 'div';
-      let attrs = editable ? 'type="button" class="fouls-bulbs editable" onclick="window.sumarFalta(' + index + ', \'' + equipo + '\')" title="Toca para sumar falta"' : 'class="fouls-bulbs"';
-      let bulbs = '';
-      for (let i = 1; i <= 5; i++) {
-        let onClass = i <= n ? ' on' : '';
-        let fifthClass = (i === 5 && i <= n) ? ' fifth' : '';
-        bulbs += '<span class="foul-bulb' + onClass + fifthClass + '">' + (i <= n ? '💡' : '') + '</span>';
-      }
-      return '<' + tag + ' ' + attrs + '>' + bulbs + '</' + tag + '>';
-    }
 
     window.sumarGol = function(index, equipo) {
       let m = appData.partidos[index];
-      if (!m) return;
-      let nombre = prompt("⚽ ¿Quién ha marcado? (Opcional)");
-      let textoGol = nombre ? nombre.trim() : "";
-      if (equipo === 'L') { 
-        m.golesL = (parseInt(m.golesL) || 0) + 1; 
-        if (textoGol) m.goleadoresL = m.goleadoresL ? m.goleadoresL + ", " + textoGol : textoGol;
-        window.agregarEventoRegistro(index, "⚽ GOL " + (m.local || 'Local') + (textoGol ? " (" + textoGol + ")" : ""), true);
-      } else { 
-        m.golesV = (parseInt(m.golesV) || 0) + 1; 
-        if (textoGol) m.goleadoresV = m.goleadoresV ? m.goleadoresV + ", " + textoGol : textoGol;
-        window.agregarEventoRegistro(index, "⚽ GOL " + (m.visitante || 'Visitante') + (textoGol ? " (" + textoGol + ")" : ""), true);
+      let nombre = prompt("⚽ ¿Quién ha marcado? (opcional)");
+      if (equipo === 'L') {
+        m.golesL = (parseInt(m.golesL) || 0) + 1;
+        if (nombre) m.goleadoresL = m.goleadoresL ? m.goleadoresL + ", " + nombre.trim() : nombre.trim();
+        window.agregarEventoRegistro(index, "⚽ GOL " + (m.local || 'Local') + (nombre ? " (" + nombre.trim() + ")" : ""));
+      } else {
+        m.golesV = (parseInt(m.golesV) || 0) + 1;
+        if (nombre) m.goleadoresV = m.goleadoresV ? m.goleadoresV + ", " + nombre.trim() : nombre.trim();
+        window.agregarEventoRegistro(index, "⚽ GOL " + (m.visitante || 'Visitante') + (nombre ? " (" + nombre.trim() + ")" : ""));
       }
       guardarDatos();
     };
 
     window.restarGol = function(index, equipo) {
       let m = appData.partidos[index];
-      if (!m) return;
       let actual = equipo === 'L' ? (parseInt(m.golesL) || 0) : (parseInt(m.golesV) || 0);
       if (actual <= 0) return;
-      let nomEquipo = equipo === 'L' ? (m.local || 'Local') : (m.visitante || 'Visitante');
       if (equipo === 'L') m.golesL = actual - 1; else m.golesV = actual - 1;
-      window.agregarEventoRegistro(index, "❌ GOL ANULADO (" + nomEquipo + ")", true);
       guardarDatos();
     };
 
-    window.toggleTimer = function(index) {
+    window.agregarEventoRegistro = function(index, texto) {
       let m = appData.partidos[index];
-      if (!m || !m.estadoPeriodo || m.estadoPeriodo === 'Sin empezar' || m.estadoPeriodo === 'Pendiente') {
-        alert("ℹ️ Inicia primero la 1ª o 2ª Parte en 'Acción partido'.");
-        return;
+      if (!m.eventos) m.eventos = [];
+      let id = Date.now() + Math.floor(Math.random()*1000);
+      m.eventos.unshift({ id, texto, periodo: m.estadoPeriodo || 'Previo' });
+      return id;
+    };
+
+    window.borrarEvento = function(i, evId) {
+      appData.partidos[i].eventos = appData.partidos[i].eventos.filter(e => e.id != evId);
+      guardarDatos();
+    };
+
+    window.agregarEventoManual = function(i) {
+      let txt = prompt("📝 Mensaje para el directo:");
+      if (txt && txt.trim()) { window.agregarEventoRegistro(i, "🎙️ " + txt.trim()); guardarDatos(); }
+    };
+
+    window.agregarEventoRapido = function(i, sel) {
+      if (!sel.value) return;
+      let txt = prompt("✏️ Edita el mensaje:", sel.value);
+      sel.value = "";
+      if (txt && txt.trim()) { window.agregarEventoRegistro(i, txt.trim()); guardarDatos(); }
+    };
+
+    window.cambiarEstadoPeriodo = function(i, v) {
+      if (!v) return;
+      let m = appData.partidos[i];
+      if (v === "Pendiente") { m.estadoPeriodo = ""; m.timerActivo = false; guardarDatos(); return; }
+      m.estadoPeriodo = v;
+      if (v === "1ª Parte" || v === "2ª Parte") {
+        if (m.golesL === "") m.golesL = 0;
+        if (m.golesV === "") m.golesV = 0;
+        m.timerActivo = true; m.timerInicio = Date.now();
+      } else if (v === "Descanso") {
+        m.timerActivo = true; m.tiempoAcumulado = (parseInt(m.duracionDescanso) || 10) * 60; m.timerInicio = Date.now();
+      } else if (v === "Final") {
+        m.timerActivo = false;
       }
+      window.agregarEventoRegistro(i, "⏱️ Estado: " + v);
+      guardarDatos();
+    };
+
+    window.toggleTimer = function(i) {
+      let m = appData.partidos[i];
+      if (!m || !m.estadoPeriodo || m.estadoPeriodo === 'Sin empezar') return;
       if (m.timerActivo) {
         let diff = Math.floor((Date.now() - (m.timerInicio || Date.now())) / 1000);
-        m.tiempoAcumulado = m.estadoPeriodo === 'Descanso' ? Math.max(0, (m.tiempoAcumulado || 0) - diff) : (m.tiempoAcumulado || 0) + diff;
+        m.tiempoAcumulado = (m.estadoPeriodo === 'Descanso') ? Math.max(0, (m.tiempoAcumulado || 0) - diff) : (m.tiempoAcumulado || 0) + diff;
         m.timerActivo = false;
       } else {
-        m.timerInicio = Date.now();
-        m.timerActivo = true;
+        m.timerInicio = Date.now(); m.timerActivo = true;
       }
       guardarDatos();
     };
 
-    window.resetCrono = function(index) {
-      let m = appData.partidos[index];
-      if (!m || !confirm("¿Poner el cronómetro a 00:00?")) return;
+    window.resetCrono = function(i) {
+      let m = appData.partidos[i];
       m.tiempoAcumulado = 0;
       if (m.timerActivo) m.timerInicio = Date.now();
       guardarDatos();
     };
 
-    window.cambiarEstadoPeriodo = function(index, valor) {
-      if (!valor) return;
-      let m = appData.partidos[index];
-      let defaultMins = parseInt(m.duracionParte) || 25;
-      let defaultDescanso = parseInt(m.duracionDescanso) || 10;
-      if (valor === "1ª Parte") {
-         m.estadoPeriodo = "1ª Parte";
-         if (m.golesL === "") m.golesL = 0;
-         if (m.golesV === "") m.golesV = 0;
-         m.tiempoAcumulado = 0; m.timerActivo = true; m.timerInicio = Date.now();
-         window.agregarEventoRegistro(index, "▶️ Comienza la 1ª Parte", true);
-      } else if (valor === "Descanso") {
-         m.estadoPeriodo = "Descanso"; m.timerActivo = true;
-         m.tiempoAcumulado = defaultDescanso * 60; m.timerInicio = Date.now();
-         m.faltasL = 0; m.faltasV = 0;
-         window.agregarEventoRegistro(index, "⏸️ Descanso (faltas reiniciadas a 0/5)", true);
-      } else if (valor === "2ª Parte") {
-         let modoCero = confirm("⏱️ ¿Empezar 2ª Parte desde 00:00? (Cancelar = continuar desde " + defaultMins + ":00)");
-         m.estadoPeriodo = "2ª Parte";
-         m.tiempoAcumulado = modoCero ? 0 : defaultMins * 60;
-         m.timerActivo = true; m.timerInicio = Date.now();
-         window.agregarEventoRegistro(index, "▶️ Comienza la 2ª Parte", true);
-      } else if (valor === "Final") {
-         m.estadoPeriodo = "Final"; m.timerActivo = false;
-         window.agregarEventoRegistro(index, "⏹️ Final del partido", true);
-      } else if (valor === "Pendiente") {
-         m.estadoPeriodo = ""; m.timerActivo = false;
-      } else {
-         m.estadoPeriodo = valor; m.timerActivo = false;
-         window.agregarEventoRegistro(index, "⚠️ Partido " + valor.toUpperCase(), true);
-      }
-      guardarDatos();
-    };
-
-    window.agregarEventoManual = function(index) {
-      let txt = prompt("📝 Escribe un mensaje para el directo:");
-      if (txt && txt.trim() !== "") {
-         window.agregarEventoRegistro(index, "🎙️ " + txt.trim(), true);
-         guardarDatos();
-      }
-    };
-
-    window.agregarEventoRapido = function(index, sel) {
-      let val = sel.value; sel.value = "";
-      if (!val) return;
-      let edit = prompt("✏️ Edita el mensaje antes de publicarlo:", val);
-      if (edit && edit.trim() !== "") {
-         window.agregarEventoRegistro(index, edit.trim(), true);
-         guardarDatos();
-      }
-    };
-
-    window.editarEvento = function(index, evId) {
-      let ev = appData.partidos[index]?.eventos?.find(e => e.id == evId);
-      if (!ev) return;
-      let txt = prompt("✏️ Modifica el texto:", ev.texto);
-      if (txt && txt.trim() !== "") { ev.texto = txt.trim(); guardarDatos(); }
-    };
-
-    window.borrarEvento = function(index, evId) {
-      if (!confirm("¿Borrar este evento?")) return;
-      appData.partidos[index].eventos = appData.partidos[index].eventos.filter(e => e.id != evId);
-      guardarDatos();
-    };
-
-    window.borrarPartido = function(index) {
-      let m = appData.partidos[index];
-      if (!m || !confirm("¿Borrar partido '" + (m.jornada || '') + "'?")) return;
-      appData.partidos.splice(index, 1);
-      guardarDatos();
-    };
-
     window.anadirPartido = function() {
-      let rival = prompt("⚽ ¿Cómo se llama el rival?", "Nuevo Rival");
+      let rival = prompt("⚽ Rival:", "Nuevo Rival");
       if (!rival) return;
-      let eq = appData.config.equipo || "NUEVO EQUIPO";
+      let eq = (appData.config && appData.config.equipo) || "EQUIPO";
+      let cnt = appData.partidos.filter(p => (p.fase || "1ª Fase") === window.currentFase).length;
       appData.partidos.push({
-          id: Date.now(), fase: window.currentFase, jornada: "Jornada " + (appData.partidos.length + 1),
-          fecha: "", hora: "", horaPresentacion: "", local: eq, visitante: rival,
-          lugar: "Pendiente confirmar", golesL: "", golesV: "", faltasL: 0, faltasV: 0,
-          eventos: [], duracionParte: 25, duracionDescanso: 10
+        id: Date.now(), fase: window.currentFase, jornada: "Jornada " + (cnt + 1),
+        local: eq, visitante: rival, lugar: "Pendiente confirmar", golesL: "", golesV: "",
+        faltasL: 0, faltasV: 0, eventos: [], duracionParte: 25, duracionDescanso: 10
       });
       guardarDatos();
     };
 
-    window.compartirWA = function(index) {
-      const m = appData.partidos[index];
-      const vL = m.golesL !== "" ? m.golesL : "-";
-      const vV = m.golesV !== "" ? m.golesV : "-";
-      const texto = "⚽ *" + (m.local || 'Local') + "* " + vL + " - " + vV + " *" + (m.visitante || 'Visitante') + "*\n💡 Faltas: " + (parseInt(m.faltasL)||0) + "/5 - " + (parseInt(m.faltasV)||0) + "/5";
+    window.borrarPartido = function(i) {
+      if (!confirm("¿Borrar partido?")) return;
+      appData.partidos.splice(i, 1); guardarDatos();
+    };
+
+    window.compartirWA = function(i) {
+      const m = appData.partidos[i];
+      const texto = '⚽ ' + (m.local||'') + ' ' + (m.golesL||'-') + ' - ' + (m.golesV||'-') + ' ' + (m.visitante||'') + '\n🟨 Faltas: ' + (m.faltasL||0) + '/5 - ' + (m.faltasV||0) + '/5';
       window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(texto), '_blank');
     };
 
-    window.descargarImagen = function(index) {
-      const cardElement = document.getElementById('tarjeta-' + index);
-      if (!cardElement) return;
-      html2canvas(cardElement, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
-        const link = document.createElement('a');
-        link.download = 'Partido_TEST_' + index + '.jpg';
-        link.href = canvas.toDataURL('image/jpeg');
-        link.click();
+    window.descargarImagen = function(i) {
+      const card = document.getElementById('tarjeta-' + i);
+      html2canvas(card, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
+        const a = document.createElement('a');
+        a.download = 'Partido_TEST_' + (i + 1) + '.jpg';
+        a.href = canvas.toDataURL('image/jpeg');
+        a.click();
       });
     };
 
     window.cambiarFase = function(f) { window.currentFase = f; renderApp(); };
     window.setFiltro = function(f) { window.filtroVista = f; renderApp(); };
     window.nuevaFase = function() {
-      let nombre = prompt("Nombre de la nueva Fase:");
-      if (nombre && appData.config.fases.indexOf(nombre) === -1) {
-        appData.config.fases.push(nombre); window.currentFase = nombre; guardarDatos();
+      let n = prompt("Nombre de la nueva fase:");
+      if (n && !appData.config.fases.includes(n)) { appData.config.fases.push(n); window.currentFase = n; guardarDatos(); }
+    };
+
+    window.limpiarCache = function() {
+      if (!confirm("¿Forzar actualización de TEST?")) return;
+      localStorage.removeItem(OFFLINE_CACHE_KEY);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
       }
+      window.location.href = window.location.pathname + '?equipo=' + encodeURIComponent(idEquipoActual) + '&test=1&reload=' + Date.now();
     };
 
     function renderApp() {
       const header = document.getElementById('mainHeader');
-      const equipoNombre = appData.config.equipo || "NUEVO EQUIPO (TEST)";
-      const categoriaFase = "Entorno de Pruebas • v. 3.47 TEST";
-      const logoRender = appData.config.logo ? '<img src="' + appData.config.logo + '" class="header-logo">' : '';
-      const versionAlert = "alert('v. 3.47 TEST\\n\\n• Cabecera sin solapes.\\n• Faltas (0-5) con bombillitas clicables.\\n• Suma directa en marcador y -1 para corregir.')";
-
-      const topBar = '<div class="header-top-bar">' +
-          '<div id="onlineBadge">👁️ ' + window.onlineCount + ' online</div>' +
-          '<div class="header-top-right">' +
-            '<div class="version-badge" onclick="' + versionAlert + '">v. 3.47 TEST</div>' +
-            '<button id="btnLock" onclick="window.toggleEdicion()">' + (window.modoEdicion || window.modoMarcador !== null ? '🔓' : '🔒') + '</button>' +
-          '</div>' +
-        '</div>';
+      const eq = (appData.config && appData.config.equipo) || "NUEVO EQUIPO";
+      const cat = (appData.config && appData.config.categoria) || "";
+      const badgeOnline = window.modoEdicion
+        ? '<div id="onlineBadge" style="width:auto;max-width:90%;">👁️ ' + window.onlineCount + ' online (📱 ' + window.countApp + ' | 🌐 ' + window.countWeb + ') • 📲 ' + window.totalInstalaciones + '</div>'
+        : '<div id="onlineBadge">👁️ ' + window.onlineCount + ' online</div>';
 
       if (window.modoEdicion) {
-        header.innerHTML = topBar +
+        header.innerHTML = badgeOnline +
+          '<div class="version-badge">v. 3.48 TEST</div>' +
           '<div class="header-edit">' +
-            '<input type="text" class="title-input" value="' + equipoNombre + '" onchange="window.actualizarConfig(\'equipo\', this.value)">' +
-            '<input type="text" value="' + (appData.config.mensajeAnimo || '') + '" onchange="window.actualizarConfig(\'mensajeAnimo\', this.value)" placeholder="Mensaje WhatsApp">' +
-          '</div>';
-      } else if (window.modoMarcador !== null) {
-        header.innerHTML = topBar +
-          '<h1 style="color:#10b981;">🎯 MODO DELEGADO (TEST)</h1>' +
-          '<p>' + categoriaFase + '</p>';
+            '<input type="text" class="title-input" value="' + eq + '" onchange="window.actualizarConfig(\'equipo\',this.value)">' +
+            '<input type="text" value="' + cat + '" onchange="window.actualizarConfig(\'categoria\',this.value)">' +
+          '</div>' +
+          '<button id="btnLock" onclick="window.toggleEdicion()">🔓</button>';
       } else {
-        header.innerHTML = topBar + logoRender + '<h1>' + equipoNombre + '</h1><p>' + categoriaFase + '</p>';
+        header.innerHTML = badgeOnline +
+          '<div class="version-badge">v. 3.48 TEST</div>' +
+          '<h1>' + eq + '</h1><p>' + cat + '</p>' +
+          '<button id="btnLock" onclick="window.toggleEdicion()">' + (window.modoMarcador !== null ? '🔓' : '🔒') + '</button>';
       }
 
       const tabsMenu = document.getElementById('tabsMenu');
-      if (window.modoMarcador === null) {
-        let tabs = appData.config.fases.map(f => '<button class="tab-btn ' + (f === window.currentFase ? 'active' : '') + '" onclick="window.cambiarFase(\'' + f + '\')">' + f + '</button>').join('');
-        if (window.modoEdicion) tabs += '<button class="tab-btn action-tab" onclick="window.nuevaFase()">➕ Fase</button>';
-        tabsMenu.innerHTML = '<div class="tabs-wrapper">' + tabs + '</div>';
-      } else { tabsMenu.innerHTML = ''; }
+      let tabsHTML = '<div class="tabs-wrapper">';
+      (appData.config.fases || []).forEach(f => {
+        tabsHTML += '<button class="tab-btn ' + (f === window.currentFase ? 'active' : '') + '" onclick="window.cambiarFase(\'' + f + '\')">' + f + '</button>';
+      });
+      if (window.modoEdicion) tabsHTML += '<button class="tab-btn action-tab" onclick="window.nuevaFase()">➕ Fase</button>';
+      tabsHTML += '</div>';
+      tabsMenu.innerHTML = tabsHTML;
 
       const filterMenu = document.getElementById('filterMenu');
-      if (!window.modoEdicion && window.modoMarcador === null) {
-        filterMenu.innerHTML = '<div class="filter-wrapper">' +
-          '<button class="filter-btn ' + (window.filtroVista === 'proximo' ? 'active' : '') + '" onclick="window.setFiltro(\'proximo\')">🔥 Próximo</button>' +
-          '<button class="filter-btn ' + (window.filtroVista === 'pendientes' ? 'active' : '') + '" onclick="window.setFiltro(\'pendientes\')">⏳ Pendientes</button>' +
-          '<button class="filter-btn ' + (window.filtroVista === 'todos' ? 'active' : '') + '" onclick="window.setFiltro(\'todos\')">📅 Todos</button>' +
-        '</div>';
-      } else { filterMenu.innerHTML = ''; }
+      filterMenu.innerHTML = (!window.modoEdicion && window.modoMarcador === null)
+        ? '<div class="filter-wrapper">' +
+            '<button class="filter-btn ' + (window.filtroVista==='proximo'?'active':'') + '" onclick="window.setFiltro(\'proximo\')">🔥 Próximo</button>' +
+            '<button class="filter-btn ' + (window.filtroVista==='pendientes'?'active':'') + '" onclick="window.setFiltro(\'pendientes\')">⏳ Pendientes</button>' +
+            '<button class="filter-btn ' + (window.filtroVista==='todos'?'active':'') + '" onclick="window.setFiltro(\'todos\')">📅 Todos</button>' +
+          '</div>'
+        : '';
 
       const container = document.getElementById('matchList');
       container.innerHTML = '';
 
-      let indiceProximo = appData.partidos.findIndex(m => (m.fase || "1ª Fase") === window.currentFase && m.estadoPeriodo !== 'Final');
-      let opcionesRapidasHTML = '<option value="">⚡ Rápido...</option>' + (appData.config.mensajesRapidos || []).map(msg => '<option value="' + msg + '">' + msg + '</option>').join('');
-
       appData.partidos.forEach((m, index) => {
-        let isDelegado = window.modoMarcador === index;
-        let isEditable = window.modoEdicion || isDelegado;
-        let isFinalizado = m.estadoPeriodo === 'Final';
-
+        let isDelegado = (window.modoMarcador === index);
+        let isEditable = (window.modoEdicion || isDelegado);
         if (window.modoMarcador !== null && !isDelegado) return;
-        if (window.modoMarcador === null) {
-          if ((m.fase || "1ª Fase") !== window.currentFase) return;
-          if (!window.modoEdicion && window.filtroVista === 'proximo' && index !== indiceProximo) return;
-          if (!window.modoEdicion && window.filtroVista === 'pendientes' && isFinalizado) return;
-        }
+        if (window.modoMarcador === null && (m.fase || "1ª Fase") !== window.currentFase) return;
 
-        let fL = Math.max(0, Math.min(5, parseInt(m.faltasL) || 0));
-        let fV = Math.max(0, Math.min(5, parseInt(m.faltasV) || 0));
-        let gL = m.golesL !== "" && m.golesL !== undefined ? m.golesL : "-";
-        let gV = m.golesV !== "" && m.golesV !== undefined ? m.golesV : "-";
+        const tapGolL = isEditable ? ' onclick="window.sumarGol(' + index + ',\'L\')" title="Toca para +1 gol"' : '';
+        const tapGolV = isEditable ? ' onclick="window.sumarGol(' + index + ',\'V\')" title="Toca para +1 gol"' : '';
+        const tapClass = isEditable ? 'score-tap-zone editable-tap' : 'score-tap-zone';
 
-        let faltasHTML = '<div class="fouls-box">' +
+        const marcadorHTML = isEditable
+          ? '<div class="vs-container" style="flex-direction:column;gap:8px;">' +
+              '<input type="text" class="team-input" value="' + (m.local||'') + '" onchange="window.actualizarDato(' + index + ',\'local\',this.value)">' +
+              '<div class="score-inputs">' +
+                '<button type="button" class="btn-goal-sub" onclick="window.restarGol(' + index + ',\'L\')">-1</button>' +
+                '<button type="button" class="btn-goal" onclick="window.sumarGol(' + index + ',\'L\')">+1</button>' +
+                '<span class="' + tapClass + '"' + tapGolL + '>' + (m.golesL !== '' ? m.golesL : '-') + '</span>' +
+                '<span>:</span>' +
+                '<span class="' + tapClass + '"' + tapGolV + '>' + (m.golesV !== '' ? m.golesV : '-') + '</span>' +
+                '<button type="button" class="btn-goal" onclick="window.sumarGol(' + index + ',\'V\')">+1</button>' +
+                '<button type="button" class="btn-goal-sub" onclick="window.restarGol(' + index + ',\'V\')">-1</button>' +
+              '</div>' +
+              '<input type="text" class="team-input" value="' + (m.visitante||'') + '" onchange="window.actualizarDato(' + index + ',\'visitante\',this.value)">' +
+            '</div>'
+          : '<div class="vs-container"><div class="team home">' + (m.local||'') + '</div><div class="score-display"><span>' + (m.golesL!==''?m.golesL:'-') + '</span><span>:</span><span>' + (m.golesV!==''?m.golesV:'-') + '</span></div><div class="team away">' + (m.visitante||'') + '</div></div>';
+
+        const dotsTapClass = isEditable ? 'fouls-dots editable-tap' : 'fouls-dots';
+        const dotsTapL = isEditable ? ' onclick="window.cambiarFaltas(' + index + ',\'L\',1)" title="Toca para +1 falta"' : '';
+        const dotsTapV = isEditable ? ' onclick="window.cambiarFaltas(' + index + ',\'V\',1)" title="Toca para +1 falta"' : '';
+
+        const faltasHTML = '<div class="fouls-box">' +
           '<div class="fouls-team">' +
-            '<span class="fouls-title">Faltas ' + fL + '/5</span>' +
-            renderBombillasFaltas(fL, isEditable, index, 'L') +
-            (isEditable ? '<div class="fouls-controls"><button type="button" class="btn-foul-sub" onclick="window.restarFalta(' + index + ', \'L\')">-1</button><button type="button" class="btn-foul-sub" onclick="window.resetFaltas(' + index + ')">0/5</button></div>' : '') +
+            '<span class="fouls-label">Faltas ' + (m.faltasL || 0) + '/5</span>' +
+            '<div class="' + dotsTapClass + '"' + dotsTapL + '>' + window.renderFaltasDots(m.faltasL) + '</div>' +
+            (isEditable ? '<div class="fouls-controls"><button type="button" class="btn-foul" onclick="window.cambiarFaltas(' + index + ',\'L\',-1)">-1</button><button type="button" class="btn-foul add" onclick="window.cambiarFaltas(' + index + ',\'L\',1)">+1</button></div>' : '') +
           '</div>' +
           '<div class="fouls-team away">' +
-            '<span class="fouls-title">Faltas ' + fV + '/5</span>' +
-            renderBombillasFaltas(fV, isEditable, index, 'V') +
-            (isEditable ? '<div class="fouls-controls"><button type="button" class="btn-foul-sub" onclick="window.restarFalta(' + index + ', \'V\')">-1</button></div>' : '') +
+            '<span class="fouls-label">Faltas ' + (m.faltasV || 0) + '/5</span>' +
+            '<div class="' + dotsTapClass + '"' + dotsTapV + '>' + window.renderFaltasDots(m.faltasV) + '</div>' +
+            (isEditable ? '<div class="fouls-controls"><button type="button" class="btn-foul" onclick="window.cambiarFaltas(' + index + ',\'V\',-1)">-1</button><button type="button" class="btn-foul add" onclick="window.cambiarFaltas(' + index + ',\'V\',1)">+1</button></div>' : '') +
           '</div>' +
-        '</div>';
+        '</div>' + (isEditable ? '<div style="text-align:center;margin-bottom:8px;"><button type="button" class="btn-foul" onclick="window.resetFaltas(' + index + ')">🔄 Reiniciar faltas 0/5</button></div>' : '');
 
-        let marcadorHTML = isEditable
-          ? '<div class="score-display">' +
-              '<button type="button" class="score-sub-btn" onclick="window.restarGol(' + index + ', \'L\')" title="Restar gol local">-1</button>' +
-              '<button type="button" class="score-tap-btn editable" onclick="window.sumarGol(' + index + ', \'L\')" title="Sumar gol local">' + gL + '</button>' +
-              '<span>:</span>' +
-              '<button type="button" class="score-tap-btn editable" onclick="window.sumarGol(' + index + ', \'V\')" title="Sumar gol visitante">' + gV + '</button>' +
-              '<button type="button" class="score-sub-btn" onclick="window.restarGol(' + index + ', \'V\')" title="Restar gol visitante">-1</button>' +
-            '</div>'
-          : '<div class="score-display"><span>' + gL + '</span><span>:</span><span>' + gV + '</span></div>';
-
-        let eventosHTML = (m.eventos && m.eventos.length > 0) || isEditable
-          ? '<div class="log-container"><div class="log-header"><span>📝 MINUTO A MINUTO</span>' +
-              (isEditable ? '<div style="display:flex; gap:4px;"><select onchange="window.agregarEventoRapido(' + index + ', this)">' + opcionesRapidasHTML + '</select><button onclick="window.agregarEventoManual(' + index + ')" style="background:#e5e7eb;border:none;padding:2px 8px;border-radius:4px;font-weight:bold;cursor:pointer;">✍️ Escribir</button></div>' : '') +
-            '</div><div class="log-list">' +
-            (m.eventos || []).map(ev => '<div class="log-item"><div style="flex:1;"><span class="log-time">[' + (ev.periodo || '') + (ev.min && ev.min !== '-' ? ' | ' + ev.min : '') + ']</span><br><span style="font-weight:600;">' + ev.texto + '</span></div>' +
-              (isEditable ? '<div style="display:flex;gap:4px;"><button onclick="window.editarEvento(' + index + ', \'' + ev.id + '\')" style="background:#fef3c7;border:none;border-radius:4px;padding:4px 6px;cursor:pointer;">✏️</button><button onclick="window.borrarEvento(' + index + ', \'' + ev.id + '\')" style="background:#fee2e2;border:none;border-radius:4px;padding:4px 6px;cursor:pointer;">✖</button></div>' : '') +
-            '</div>').join('') + '</div></div>'
-          : '';
-
-        let panelDirectoHTML = isEditable
+        const panelDirectoHTML = isEditable
           ? '<div class="timer-admin-box"><div class="timer-admin-row">' +
-              '<select onchange="window.cambiarEstadoPeriodo(' + index + ', this.value); this.value=\'\';">' +
-                '<option value="">⚙️ Acción partido...</option>' +
-                '<option value="1ª Parte">▶️ Iniciar 1ª Parte</option>' +
-                '<option value="Descanso">⏸️ Descanso (0/5)</option>' +
-                '<option value="2ª Parte">▶️ Iniciar 2ª Parte</option>' +
-                '<option value="Final">⏹️ Finalizar</option>' +
-                '<option value="Pendiente">🔄 Sin empezar</option>' +
-              '</select>' +
+              '<select onchange="window.cambiarEstadoPeriodo(' + index + ',this.value);this.value=\'\';"><option value="">⚙️ Acción partido...</option><option value="1ª Parte">▶️ Iniciar 1ª Parte</option><option value="Descanso">⏸️ Descanso</option><option value="2ª Parte">▶️ Iniciar 2ª Parte</option><option value="Final">⏹️ Finalizar</option><option value="Pendiente">🔄 Sin empezar</option></select>' +
               '<button onclick="window.toggleTimer(' + index + ')">' + (m.timerActivo ? '⏸️ Parar' : '▶️ Play') + '</button>' +
               '<button onclick="window.resetCrono(' + index + ')">🔄 00:00</button>' +
               '<span id="timer-display-admin-' + index + '" style="font-weight:900;">00:00</span>' +
             '</div></div>'
           : '';
 
-        let liveBadgeHTML = (!isEditable && m.estadoPeriodo)
-          ? '<div class="live-badge ' + (m.estadoPeriodo === 'Final' ? 'final' : (m.estadoPeriodo === 'Descanso' ? 'descanso' : (!m.timerActivo ? 'paused' : ''))) + '" id="timer-display-pub-' + index + '">Cargando...</div>'
-          : '';
+        const eventosHtml = '<div class="log-container"><div class="log-header"><span>📝 MINUTO A MINUTO</span>' +
+          (isEditable ? '<div style="display:flex;gap:4px;"><select onchange="window.agregarEventoRapido(' + index + ',this)"><option value="">⚡ Rápido...</option>' + (appData.config.mensajesRapidos||[]).map(x => '<option value="' + x + '">' + x + '</option>').join('') + '</select><button onclick="window.agregarEventoManual(' + index + ')">✍️ Escribir</button></div>' : '') +
+          '</div><div class="log-list">' +
+          ((m.eventos && m.eventos.length) ? m.eventos.map(ev => '<div class="log-item"><div><span class="log-time">[' + ev.periodo + ']</span> ' + ev.texto + '</div>' + (isEditable ? '<button onclick="window.borrarEvento(' + index + ',\'' + ev.id + '\')">✖</button>' : '') + '</div>').join('') : '<div style="color:#9ca3af;text-align:center;">No hay eventos registrados...</div>') +
+          '</div></div>';
 
-        let card = document.createElement('div');
+        const card = document.createElement('div');
         card.className = 'card local';
         card.id = 'tarjeta-' + index;
         card.innerHTML =
-          (index === indiceProximo && !isEditable ? '<div class="next-match-banner">⭐ Próximo Partido ⭐</div>' : '') +
-          liveBadgeHTML +
-          '<div class="card-header">' +
-            (window.modoEdicion ? '<input type="text" class="jornada-edit" value="' + (m.jornada || '') + '" onchange="window.actualizarDato(' + index + ', \'jornada\', this.value)">' : '<span style="font-weight:700;font-size:0.85rem;color:var(--text-muted);">' + (m.jornada || '') + '</span>') +
-            (window.modoEdicion ? '<button class="btn-delete-item" onclick="window.borrarPartido(' + index + ')">🗑️ Borrar</button>' : '<span class="badge badge-local">TEST</span>') +
-          '</div>' +
-          '<div class="vs-container"><div class="team home">' + (m.local || '') + '</div>' + marcadorHTML + '<div class="team away">' + (m.visitante || '') + '</div></div>' +
-          faltasHTML + panelDirectoHTML + eventosHTML +
-          '<div class="info-grid">' +
-            '<div class="info-item"><span class="info-label">📅 Fecha</span>' + (m.fecha ? window.formatearFecha(m.fecha) : 'Sin fijar') + '</div>' +
-            '<div class="info-item"><span class="info-label">⏰ Partido</span>' + (m.hora || 'Por confirmar') + '</div>' +
-            '<div class="info-item info-full"><span class="info-label">📍 Pabellón</span>' + (m.lugar || '') + '</div>' +
-          '</div>' +
+          '<div class="card-header"><span>' + (m.jornada||'') + '</span>' + (window.modoEdicion ? '<button class="btn-delete-item" onclick="window.borrarPartido(' + index + ')">🗑️ Borrar</button>' : '') + '</div>' +
+          marcadorHTML + faltasHTML + panelDirectoHTML + eventosHtml +
           '<div class="botones-accion">' +
             '<button class="btn-action btn-wa" onclick="window.compartirWA(' + index + ')">💬 Resumen WA</button>' +
             '<button class="btn-action btn-img" onclick="window.descargarImagen(' + index + ')">📸 Imagen</button>' +
@@ -885,30 +748,22 @@
       const adminControls = document.getElementById('adminControls');
       adminControls.innerHTML = window.modoEdicion
         ? '<button class="btn-add-match" onclick="window.anadirPartido()">➕ Añadir Partido</button>' +
-          '<button class="btn-new-season" style="background:#ef4444;" onclick="window.limpiarCache()">🔄 Forzar Actualización TEST (Anti-Caché)</button>'
+          '<button class="btn-new-season" onclick="window.limpiarCache()" style="background:#ef4444;">🔄 Forzar Actualización TEST (Anti-Caché)</button>'
         : '';
     }
 
     setInterval(() => {
       if (!appData.partidos) return;
       appData.partidos.forEach((m, index) => {
-        let text = m.estadoPeriodo || '';
-        if (!text) return;
-        let isDescanso = text === 'Descanso';
         let totalSecs = m.tiempoAcumulado || 0;
         if (m.timerActivo) {
-           let diff = Math.floor((Date.now() - (m.timerInicio || Date.now())) / 1000);
-           totalSecs = isDescanso ? Math.max(0, totalSecs - diff) : totalSecs + diff;
+          let diff = Math.floor((Date.now() - (m.timerInicio || Date.now())) / 1000);
+          totalSecs = (m.estadoPeriodo === 'Descanso') ? Math.max(0, totalSecs - diff) : totalSecs + diff;
         }
-        let timeString = Math.floor(totalSecs / 60).toString().padStart(2, '0') + ':' + (totalSecs % 60).toString().padStart(2, '0');
-        const elPub = document.getElementById('timer-display-pub-' + index);
-        if (elPub) {
-          if (text === 'Final') elPub.innerHTML = '✅ RESULTADO FINAL';
-          else if (isDescanso) elPub.innerHTML = '⏸️ DESCANSO ' + timeString;
-          else elPub.innerHTML = (m.timerActivo ? '<span class="blink">🔴</span> ' : '⏸️ ') + text + ' ' + timeString;
-        }
-        const elAdmin = document.getElementById('timer-display-admin-' + index);
-        if (elAdmin) elAdmin.innerText = timeString;
+        let mins = Math.floor(totalSecs / 60).toString().padStart(2,'0');
+        let secs = (totalSecs % 60).toString().padStart(2,'0');
+        const el = document.getElementById('timer-display-admin-' + index);
+        if (el) el.innerText = mins + ':' + secs;
       });
     }, 1000);
   </script>
@@ -916,7 +771,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw-test.js').catch(err => console.log('SW test:', err));
+        navigator.serviceWorker.register('./sw-test.js?v=348').catch(err => console.log('SW test error:', err));
       });
     }
   </script>
